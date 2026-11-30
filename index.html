@@ -5,72 +5,180 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>あなたの出来事新聞</title>
 <style>
-body{background:#e8e4d9;color:#1a1a1a;font-family:serif;margin:0;padding:15px;line-height:1.7}
-.box{max-width:600px;margin:0 auto}
-.form{background:#efece4;border:1px solid #1a1a1a;padding:15px;text-align:center;margin-bottom:15px}
-input{font-size:16px;padding:8px;border:1px solid #1a1a1a;background:#fff;margin-top:8px}
-button{display:block;width:80%;max-width:250px;margin:12px auto 0;padding:10px;background:#1a1a1a;color:#fff;font-size:16px;font-weight:bold;border:none}
-.paper{background:#fff;border:2px solid #111;padding:20px;color:#111}
-.head{text-align:center;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:15px}
-.top{display:flex;justify-content:space-between;font-size:12px;border-bottom:1px solid #666;padding-bottom:4px;margin-bottom:8px}
-.title{font-size:26px;font-weight:bold;margin:5px 0}
-.badge{display:inline-block;background:#c9171e;color:#fff;padding:2px 14px;font-size:14px;font-weight:bold}
-.hl{font-size:20px;font-weight:bold;border-top:2px solid currentColor;border-bottom:2px solid currentColor;padding:10px 0;margin:10px 0 15px;text-align:center}
-.days{border:1px solid currentColor;padding:10px;text-align:center;margin-bottom:15px;background:rgba(255,255,255,0.5);font-size:14px}
-.num{font-size:24px;font-weight:bold;text-decoration:underline}
-.sec{margin-bottom:14px;border-bottom:1px dashed currentColor;padding-bottom:10px}
-.stitle{font-size:15px;font-weight:bold;background:#111;color:#fff;padding:3px 8px;display:inline-block;margin-bottom:8px}
-ul{margin:0;padding-left:20px;font-size:14px}
-.edo{background:#dfd1b5;border:5px solid #22170e;color:#1f140c}.edo .badge,.edo .stitle{background:#22170e;color:#dfd1b5}
-.meiji{background:#ece2cc;border:3px double #3d2817;color:#2a1b0e}.meiji .badge{background:#6b2d23}.meiji .stitle{background:#4a321f;color:#f7eedc}
-.showa{background:#e8d4ad;border:4px double #3b2614;color:#2b1b0e}.showa .badge{background:#8b2518}.showa .stitle{background:#3b2614;color:#f5ebd6}
-.heisei{background:#f4f1e6;border:2px solid #243447;color:#1b2836}.heisei .badge,.heisei .stitle{background:#243447;color:#fff}
-.news,.share{display:none}
-.share{text-align:center;margin-top:15px;padding:15px;background:#f9f7f1;border:1px solid #1a1a1a}
-.xbtn{display:block;width:100%;max-width:280px;margin:0 auto;padding:12px 0;background:#000;color:#fff;text-decoration:none;font-weight:bold;border-radius:4px;font-family:sans-serif}
+  body { background: #e8e4d9; color: #1a1a1a; font-family: serif; margin: 0; padding: 15px; line-height: 1.7; }
+  .box { max-width: 600px; margin: 0 auto; }
+  .form { background: #efece4; border: 1px solid #1a1a1a; padding: 15px; text-align: center; margin-bottom: 15px; }
+  input { font-size: 16px; padding: 8px; border: 1px solid #1a1a1a; background: #fff; margin-top: 8px; }
+  button { display: block; width: 80%; max-width: 250px; margin: 12px auto 0; padding: 10px; background: #1a1a1a; color: #fff; font-size: 16px; font-weight: bold; border: none; }
+  .paper { background: #ffffff; border: 2px solid #111; padding: 20px; color: #111; }
+  .head { text-align: center; border-bottom: 3px solid #111; padding-bottom: 10px; margin-bottom: 15px; }
+  .top { display: flex; justify-content: space-between; font-size: 12px; border-bottom: 1px solid #666; padding-bottom: 4px; margin-bottom: 8px; }
+  .title { font-size: 26px; font-weight: bold; margin: 5px 0; }
+  .badge { display: inline-block; background: #c9171e; color: #fff; padding: 2px 14px; font-size: 14px; font-weight: bold; }
+  .hl { font-size: 20px; font-weight: bold; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; padding: 10px 0; margin: 10px 0 15px; text-align: center; }
+  .days { border: 1px solid currentColor; padding: 10px; text-align: center; margin-bottom: 15px; background: rgba(255,255,255,0.5); font-size: 14px; }
+  .num { font-size: 24px; font-weight: bold; text-decoration: underline; }
+  .sec { margin-bottom: 14px; border-bottom: 1px dashed currentColor; padding-bottom: 10px; }
+  .stitle { font-size: 15px; font-weight: bold; background: #111; color: #fff; padding: 3px 8px; display: inline-block; margin-bottom: 8px; }
+  ul { margin: 0; padding-left: 20px; font-size: 14px; }
+  .edo { background: #dfd1b5; border: 5px solid #22170e; color: #1f140c; }
+  .edo .badge, .edo .stitle { background: #22170e; color: #dfd1b5; }
+  .meiji { background: #ece2cc; border: 3px double #3d2817; color: #2a1b0e; }
+  .meiji .badge { background: #6b2d23; }
+  .meiji .stitle { background: #4a321f; color: #f7eedc; }
+  .showa { background: #e8d4ad; border: 4px double #3b2614; color: #2b1b0e; }
+  .showa .badge { background: #8b2518; }
+  .showa .stitle { background: #3b2614; color: #f5ebd6; }
+  .heisei { background: #f4f1e6; border: 2px solid #243447; color: #1b2836; }
+  .heisei .badge, .heisei .stitle { background: #243447; color: #fff; }
+  .news, .share { display: none; }
+  .share { text-align: center; margin-top: 15px; padding: 15px; background: #f9f7f1; border: 1px solid #1a1a1a; }
+  .xbtn { display: block; width: 100%; max-width: 280px; margin: 0 auto; padding: 12px 0; background: #000; color: #fff; text-decoration: none; font-weight: bold; border-radius: 4px; font-family: sans-serif; }
 </style>
 </head>
 <body>
 <div class="box">
-<div class="form"><div>▼ 生年月日（または歴史上の日付）を選択</div><input type="date" id="bd" value=""><button type="button" onclick="go()">号外を発行する</button></div>
-<div class="paper" id="paper">
-<div class="head"><div class="top"><span id="era">特別記念発行</span><span id="td">令和版</span></div><div class="title" id="ptitle">あなたの出来事新聞</div><div class="badge" id="bg">号 外</div></div>
-<div id="msg" style="text-align:center;padding:30px 10px;opacity:0.7;font-size:14px">日付を選んで「号外を発行する」を押してください</div>
-<div class="news" id="news">
-<div class="hl" id="hl"></div>
-<div class="days"><span id="ey"></span>（<span id="wd"></span>）<br>あの日から今日まで 経過日数 <span class="num" id="dc">0</span> 日目</div>
-<div class="sec"><div class="stitle" id="dtitle">■ この月日に起きた歴史的出来事</div><ul id="ev"></ul></div>
-<div class="sec"><div class="stitle" id="ctitle">■ 時代の記憶・カルチャーメモ</div><ul id="cu"></ul></div>
-</div></div>
-<div class="share" id="sh"><a href="#" id="xb" class="xbtn" target="_blank">𝕏 この号外をポストする</a><p style="font-size:12px;color:#555;margin:8px 0 0;font-family:sans-serif">※スクショしてXに貼ると目立ちます！</p></div>
+  <div class="form">
+    <div>▼ 生年月日（または歴史上の日付）を選択</div>
+    <input type="date" id="bd" value="">
+    <button type="button" id="btn">号外を発行する</button>
+  </div>
+  <div class="paper" id="paper">
+    <div class="head">
+      <div class="top"><span id="era">特別記念発行</span><span id="td">令和版</span></div>
+      <div class="title" id="ptitle">あなたの出来事新聞</div>
+      <div class="badge" id="bg">号 外</div>
+    </div>
+    <div id="msg" style="text-align:center; padding:30px 10px; opacity:0.7; font-size:14px;">日付を選んで「号外を発行する」を押してください</div>
+    <div class="news" id="news">
+      <div class="hl" id="hl"></div>
+      <div class="days"><span id="ey"></span>（<span id="wd"></span>）<br>あの日から今日まで 経過日数 <span class="num" id="dc">0</span> 日目</div>
+      <div class="sec"><div class="stitle" id="dtitle">■ この月日に起きた歴史的出来事</div><ul id="ev"></ul></div>
+      <div class="sec"><div class="stitle" id="ctitle">■ 時代の記憶・カルチャーメモ</div><ul id="cu"></ul></div>
+    </div>
+  </div>
+  <div class="share" id="sh">
+    <a href="#" id="xb" class="xbtn" target="_blank">𝕏 この号外をポストする</a>
+    <p style="font-size:12px; color:#555; margin:8px 0 0; font-family:sans-serif;">※スクショしてXに貼ると目立ちます！</p>
+  </div>
 </div>
 <script>
-var t=new Date();document.getElementById('td').textContent=t.getFullYear()+'年'+(t.getMonth()+1)+'月'+t.getDate()+'日発行';
-function getT(ky){
-  var s='1958:東京タワー完成・チキンラーメン発売|1964:東京五輪開催・東海道新幹線開業|1966:ビートルズ初来日・ウルトラマン開始|1969:アポロ11号月面着陸・サザエさん開始|1970:大阪万博開催・トミカ発売|1971:仮面ライダー開始・カップヌードル発売|1972:パンダ来日・沖縄本土復帰|1974:宇宙戦艦ヤマト・セブン1号店|1977:ピンクレディーUFO・スーパーカー|1979:ガンダム開始・初代ウォークマン|1983:ファミコン発売・TDL開園|1985:スーパーマリオ・つくば科学万博|1986:ドラクエ1発売・写ルンです|1989:平成スタート・ゲームボーイ発売|1990:スーファミ発売・ちびまる子ちゃん|1993:Jリーグ開幕・ナタデココ流行|1995:Windows95・プリクラ・エヴァ開始|1996:初代ポケモン・たまごっち大流行|1998:宇多田ヒカル・GLAYとラルク全盛|2000:PS2発売・TSUNAMI・慎吾ママ|2001:USJとTDS開園・千と千尋の神隠し|2003:世界に一つだけの花・地デジ開始|2004:ニンテンドーDSとPSP・アテネ五輪|2006:任天堂Wii発売・WBC第1回世界一|2008:日本初iPhone・GReeeeNキセキ|2011:LINE誕生・なでしこW杯優勝|2013:半沢直樹とあまちゃん・富士山遺産|2014:アナ雪と妖怪ウォッチ社会現象|2016:君の名は。・ポケモンGO・恋ダンス|2017:Switch発売・インスタ映え流行|2019:令和改元・タピオカ・鬼滅の刃|2020:あつ森大ヒット・夜に駆ける|2023:WBC世界一・推しの子・生成AI|2025:大阪関西万博・映画国宝ヒット|2026:米津玄師IRIS OUT・ミセスlulu.';
-  var list=s.split('|'),bestY=1958,bestT='東京タワー完成・チキンラーメン発売';
-  for(var i=0;i<list.length;i++){var p=list.slice(i,i+1).join('').split(':'),py=Number(p.slice(0,1).join(''));if(Math.abs(py-ky)<=Math.abs(bestY-ky)){bestY=py;bestT=p.slice(1,2).join('')}}
-  return'【'+bestY+'年頃の流行】'+bestT;
+window.onerror = function(msg, url, line) {
+  alert('エラー: ' + msg + ' (行:' + line + ')');
+};
+var t = new Date();
+document.getElementById('td').textContent = t.getFullYear() + '年' + (t.getMonth() + 1) + '月' + t.getDate() + '日発行';
+
+function getT(ky) {
+  if (ky <= 1960) return '【1958年頃の流行】東京タワー完成・チキンラーメン発売';
+  if (ky <= 1965) return '【1964年頃の流行】東京五輪開催・東海道新幹線開業';
+  if (ky <= 1968) return '【1966年頃の流行】ビートルズ初来日・ウルトラマン放送開始';
+  if (ky <= 1970) return '【1970年頃の流行】大阪万博（EXPO70）開催・アポロ11号月面着陸';
+  if (ky <= 1973) return '【1971年頃の流行】仮面ライダー放送開始・カップヌードル発売・パンダ来日';
+  if (ky <= 1976) return '【1974年頃の流行】宇宙戦艦ヤマト放送・セブンイレブン1号店';
+  if (ky <= 1978) return '【1977年頃の流行】ピンクレディーUFO大流行・スーパーカーブーム';
+  if (ky <= 1981) return '【1979年頃の流行】機動戦士ガンダム放送・初代ウォークマン発売';
+  if (ky <= 1984) return '【1983年頃の流行】ファミコン発売・東京ディズニーランド開園';
+  if (ky <= 1988) return '【1986年頃の流行】ドラクエ発売・スーパーマリオ社会現象・写ルンです';
+  if (ky <= 1992) return '【1990年頃の流行】スーパーファミコン発売・ちびまる子ちゃん開始';
+  if (ky <= 1995) return '【1994年頃の流行】Jリーグ開幕・PlayStation発売・Windows95';
+  if (ky <= 1997) return '【1996年頃の流行】初代ポケモン発売・たまごっち大流行・プリクラ登場';
+  if (ky <= 1999) return '【1998年頃の流行】宇多田ヒカルデビュー・GLAYとラルク全盛期';
+  if (ky <= 2002) return '【2000年頃の流行】PS2発売・サザンTSUNAMI・慎吾ママ・千と千尋';
+  if (ky <= 2005) return '【2004年頃の流行】ニンテンドーDSとPSP発売・世界に一つだけの花';
+  if (ky <= 2007) return '【2006年頃の流行】任天堂Wii発売・WBC第1回世界一・初音ミク登場';
+  if (ky <= 2010) return '【2009年頃の流行】日本初iPhone発売・GReeeeNキセキ・嵐ブーム';
+  if (ky <= 2013) return '【2012年頃の流行】LINE誕生・東京スカイツリー開業・半沢直樹とあまちゃん';
+  if (ky <= 2015) return '【2014年頃の流行】アナと雪の女王と妖怪ウォッチが社会現象に';
+  if (ky <= 2018) return '【2017年頃の流行】Nintendo Switch発売・君の名は。・ポケモンGO・恋ダンス';
+  if (ky <= 2021) return '【2020年頃の流行】鬼滅の刃社会現象・あつ森大ヒット・YOASOBI夜に駆ける';
+  if (ky <= 2024) return '【2023年頃の流行】WBC世界一・推しの子ブーム・生成AI（ChatGPT）普及';
+  return '【2026年の流行】米津玄師IRIS OUT・Mrs.GREEN APPLE lulu.・M!LK好きすぎて滅！';
 }
-function go(){
-var v=document.getElementById('bd').value;if(!v)return alert('日付を選んでください');
-var y=Number(v.slice(0,4)),m=Number(v.slice(5,7)),d=Number(v.slice(8,10)),b=new Date(y,m-1,d),wd='日月火水木金土'.charAt(b.getDay())+'曜日',p=document.getElementById('paper');p.className='paper';
-var era='令和特別号外',ey='令和'+(y-2018)+'年',bg='号 外',pt='あなたの出来事新聞',ct='■ 現代カルチャー・同世代トレンド',c1=getT(Math.min(2026,y+10)),c2='【給食・学校】ストローレス牛乳や1人1台タブレットが日常の時代';
-if(y<=1867){p.className='paper edo';era='江戸瓦版・特別刷り';bg='瓦 版';pt='江戸出来事瓦版';ey=y>=1865?'慶応時代':(y>=1854?'安政・幕末時代':'江戸時代');ct='■ 江戸の暮らし・学び・世相';c1='【学び】寺子屋で読み・書き・そろばんを学んでいた時代';c2='【情報】木版刷りで速報する瓦版が現代の新聞のルーツであった'}
-else if(y<=1911){p.className='paper meiji';era='明治活版・記念号';ey='明治'+(y-1867)+'年';bg='號 外';pt='明治出来事新聞';ct='■ 明治の文明開化・暮らし';c1='【学校】学制発布で小学校が誕生し石盤と石筆で学んだ時代';c2='【文化】ガス灯・鉄道開通・牛鍋など文明開化が生活を変えた'}
-else if(y<=1925){p.className='paper meiji';era='大正ロマン・特別号';ey='大正'+(y-1911)+'年';bg='號 外';pt='大正出来事新聞';ct='■ 大正ロマン・暮らしと文化';c1='【文化】和洋折衷の大正ロマンが花開きカフェーや活動写真が人気';c2='【生活】ラジオ放送の開始など都市部でモダンな生活が広まった'}
-else if(y<=1988){p.className='paper showa';era='昭和レトロ号';ey='昭和'+(y-1925)+'年';pt='昭和出来事新聞';var ky=y+10;ct='■ あなたの世代の記憶（'+ky+'年頃の流行・給食）';c1=getT(ky);c2='【給食・放課後】ソフト麺・揚げパン・瓶牛乳、駄菓子屋や黒電話の時代'}
-else if(y<=2018){p.className='paper heisei';era='平成ノスタルジー号';ey='平成'+(y-1988)+'年';pt='平成出来事新聞';var ky=y+10;ct='■ あなたの世代の記憶（'+ky+'年頃の流行・給食）';c1=getT(ky);c2='【給食・放課後】ミルメーク・冷凍みかん・きなこ揚げパン、テレビ番組が話題の時代'}
-document.getElementById('era').textContent='★ '+era+' ★';document.getElementById('ptitle').textContent=pt;document.getElementById('bg').textContent=bg;
-document.getElementById('hl').textContent=y+'年'+m+'月'+d+'日、歴史に刻まれた特別な日';document.getElementById('ey').textContent=ey;document.getElementById('wd').textContent=wd;
-var diff=Math.floor((t.getTime()-b.getTime())/86400000);document.getElementById('dc').textContent=diff>=0?diff.toLocaleString():'0';
-document.getElementById('dtitle').textContent='■ '+m+'月'+d+'日に起きた実際の歴史的出来事';document.getElementById('ev').innerHTML='<li>読み込み中...</li>';
-document.getElementById('ctitle').textContent=ct;document.getElementById('cu').innerHTML='<li>'+c1+'</li><li>'+c2+'</li>';
-var txt='【'+era+'】'+y+'年（'+ey+'）'+m+'月'+d+'日の新聞が発行されました！ '+location.href+' #あなたの出来事新聞';
-document.getElementById('xb').href='https://x.com;
-document.getElementById('msg').style.display='none';document.getElementById('news').style.display='block';document.getElementById('sh').style.display='block';
-fetch('https://wikipedia.org).then(function(r){return r.json()}).then(function(data){if(data&&data.events&&data.events.length>0){var l='',s=Math.max(1,Math.floor(data.events.length/3)),cnt=0;for(var i=0;i<data.events.length&&cnt<3;i+=s){var it=data.events.slice(i,i+1).pop();l+='<li>【'+it.year+'年】'+it.text+'</li>';cnt++}document.getElementById('ev').innerHTML=l}}).catch(function(){document.getElementById('ev').innerHTML='<li>'+m+'月'+d+'日は歴史が動いた特別な記念日</li>'});
-}
+
+document.getElementById('btn').onclick = function() {
+  var v = document.getElementById('bd').value;
+  if (!v) return alert('日付を選んでください');
+  var y = Number(v.slice(0, 4)), m = Number(v.slice(5, 7)), d = Number(v.slice(8, 10));
+  var b = new Date(y, m - 1, d);
+  var wd = '日月火水木金土'.charAt(b.getDay()) + '曜日';
+  var p = document.getElementById('paper');
+  p.className = 'paper';
+
+  var era = '令和特別号外', ey = '令和' + (y - 2018) + '年', bg = '号 外', pt = 'あなたの出来事新聞';
+  var ct = '■ 現代カルチャー・同世代トレンド';
+  var c1 = getT(Math.min(2026, y + 10));
+  var c2 = '【給食・学校】ストローレス牛乳や1人1台タブレット端末が日常の時代';
+
+  if (y <= 1867) {
+    p.className = 'paper edo'; era = '江戸瓦版・特別刷り'; bg = '瓦 版'; pt = '江戸出来事瓦版';
+    ey = y >= 1865 ? '慶応時代' : (y >= 1854 ? '安政・幕末時代' : '江戸時代');
+    ct = '■ 江戸の暮らし・学び・世相';
+    c1 = '【学び】寺子屋で読み・書き・そろばんを学んでいた時代';
+    c2 = '【情報】木版刷りで速報する瓦版が現代の新聞のルーツであった';
+  } else if (y <= 1911) {
+    p.className = 'paper meiji'; era = '明治活版・記念号'; ey = '明治' + (y - 1867) + '年'; bg = '號 外'; pt = '明治出来事新聞';
+    ct = '■ 明治の文明開化・暮らし';
+    c1 = '【学校】学制発布で小学校が誕生し石盤と石筆で学んだ時代';
+    c2 = '【文化】ガス灯・鉄道開通・牛鍋など文明開化が生活を変えた';
+  } else if (y <= 1925) {
+    p.className = 'paper meiji'; era = '大正ロマン・特別号'; ey = '大正' + (y - 1911) + '年'; bg = '號 外'; pt = '大正出来事新聞';
+    ct = '■ 大正ロマン・暮らしと文化';
+    c1 = '【文化】和洋折衷の大正ロマンが花開きカフェーや活動写真が人気';
+    c2 = '【生活】ラジオ放送の開始など都市部でモダンな生活が広まった';
+  } else if (y <= 1988) {
+    p.className = 'paper showa'; era = '昭和レトロ号'; ey = '昭和' + (y - 1925) + '年'; pt = '昭和出来事新聞';
+    var ky = y + 10;
+    ct = '■ あなたの世代の記憶（' + ky + '年頃の流行・給食）';
+    c1 = getT(ky);
+    c2 = '【給食・放課後】ソフト麺・揚げパン・瓶牛乳、駄菓子屋や黒電話の時代';
+  } else if (y <= 2018) {
+    p.className = 'paper heisei'; era = '平成ノスタルジー号'; ey = '平成' + (y - 1988) + '年'; pt = '平成出来事新聞';
+    var ky = y + 10;
+    ct = '■ あなたの世代の記憶（' + ky + '年頃の流行・給食）';
+    c1 = getT(ky);
+    c2 = '【給食・放課後】ミルメーク・冷凍みかん・きなこ揚げパン、テレビ番組が話題の時代';
+  }
+
+  document.getElementById('era').textContent = '★ ' + era + ' ★';
+  document.getElementById('ptitle').textContent = pt;
+  document.getElementById('bg').textContent = bg;
+  document.getElementById('hl').textContent = y + '年' + m + '月' + d + '日、歴史に刻まれた特別な日';
+  document.getElementById('ey').textContent = ey;
+  document.getElementById('wd').textContent = wd;
+
+  var diff = Math.floor((t.getTime() - b.getTime()) / 86400000);
+  document.getElementById('dc').textContent = diff >= 0 ? diff.toLocaleString() : '0';
+
+  document.getElementById('dtitle').textContent = '■ ' + m + '月' + d + '日に起きた実際の歴史的出来事';
+  document.getElementById('ev').innerHTML = '<li>読み込み中...</li>';
+  document.getElementById('ctitle').textContent = ct;
+  document.getElementById('cu').innerHTML = '<li>' + c1 + '</li><li>' + c2 + '</li>';
+
+  var txt = '【' + era + '】' + y + '年（' + ey + '）' + m + '月' + d + '日の新聞が発行されました！ ' + location.href + ' #あなたの出来事新聞';
+  document.getElementById('xb').href = 'https://x.com' + encodeURIComponent(txt);
+
+  document.getElementById('msg').style.display = 'none';
+  document.getElementById('news').style.display = 'block';
+  document.getElementById('sh').style.display = 'block';
+
+  fetch('https://wikipedia.org' + m + '/' + d)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data && data.events && data.events.length > 0) {
+        var l = '', s = Math.max(1, Math.floor(data.events.length / 3)), cnt = 0;
+        for (var i = 0; i < data.events.length && cnt < 3; i += s) {
+          var it = data.events.slice(i, i + 1).pop();
+          l += '<li>【' + it.year + '年】' + it.text + '</li>';
+          cnt++;
+        }
+        document.getElementById('ev').innerHTML = l;
+      }
+    })
+    .catch(function() {
+      document.getElementById('ev').innerHTML = '<li>' + m + '月' + d + '日は歴史が動いた特別な記念日</li>';
+    });
+};
 </script>
 </body>
 </html>
