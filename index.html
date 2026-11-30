@@ -71,8 +71,8 @@
   var t = new Date();
   document.getElementById('td').textContent = t.getFullYear() + '年' + (t.getMonth() + 1) + '月' + t.getDate() + '日発行';
 
-  var eraY =;
-  var eraT = [
+  var eraY = new Array(1958,1964,1966,1969,1970,1971,1972,1974,1977,1979,1983,1985,1986,1989,1990,1993,1995,1996,1998,2000,2001,2003,2004,2006,2008,2011,2013,2014,2016,2017,2019,2020,2023,2025,2026);
+  var eraT = new Array(
     '東京タワー完成・チキンラーメン発売', '東京五輪開催・東海道新幹線開業',
     'ビートルズ初来日・ウルトラマン放送開始', 'アポロ11号月面着陸・サザエさん放送開始',
     '大阪万博（EXPO70）開催・トミカ発売', '仮面ライダー放送開始・カップヌードル発売',
@@ -91,16 +91,16 @@
     '令和改元・タピオカブーム・鬼滅の刃アニメ開始', 'あつ森大ヒット・YOASOBI夜に駆ける',
     'WBC世界一・推しの子ブーム・生成AI普及', '大阪関西万博開催・映画国宝大ヒット',
     '米津玄師IRIS OUT・Mrs.GREEN APPLE lulu.ヒット'
-  ];
+  );
 
   function getTopic(ky) {
     var idx = 0;
     for (var i = 1; i < eraY.length; i++) {
-      if (Math.abs(eraY[i] - ky) <= Math.abs(eraY[idx] - ky)) {
+      if (Math.abs(eraY.at(i) - ky) <= Math.abs(eraY.at(idx) - ky)) {
         idx = i;
       }
     }
-    return '【' + eraY[idx] + '年頃の流行】' + eraT[idx];
+    return '【' + eraY.at(idx) + '年頃の流行】' + eraT.at(idx);
   }
 
   function go() {
@@ -114,31 +114,37 @@
 
     var era = '令和特別号外', ey = '令和' + (y - 2018) + '年', bg = '号 外', ptitle = 'あなたの出来事新聞';
     var ctitle = '■ 現代カルチャー・同世代トレンド';
-    var cuList = [getTopic(Math.min(2026, y + 10)), '【給食・学校】ストローレス牛乳や1人1台タブレット端末が当たり前の時代'];
+    var cu1 = getTopic(Math.min(2026, y + 10));
+    var cu2 = '【給食・学校】ストローレス牛乳や1人1台タブレット端末が当たり前の時代';
 
     if (y <= 1867) {
       p.className = 'paper edo'; era = '江戸瓦版・特別刷り'; bg = '瓦 版'; ptitle = '江戸出来事瓦版';
       ey = y >= 1865 ? '慶応時代' : (y >= 1854 ? '安政・幕末時代' : '江戸時代');
       ctitle = '■ 江戸の暮らし・学び・当時の世相';
-      cuList = ['【学び】全国の寺子屋で読み・書き・そろばんを学んでいた時代', '【情報】街の出来事を木版刷りで速報する瓦版が新聞のルーツであった'];
+      cu1 = '【学び】全国の寺子屋で読み・書き・そろばんを学んでいた時代';
+      cu2 = '【情報】街の出来事を木版刷りで速報する瓦版が新聞のルーツであった';
     } else if (y <= 1911) {
       p.className = 'paper meiji'; era = '明治活版・記念号'; ey = '明治' + (y - 1867) + '年'; bg = '號 外'; ptitle = '明治出来事新聞';
       ctitle = '■ 明治の文明開化・当時の暮らし';
-      cuList = ['【学校】学制発布で各地に小学校が誕生し石盤と石筆で学んだ時代', '【文化】ガス灯・鉄道開通・牛鍋など文明開化が生活を大きく変えた'];
+      cu1 = '【学校】学制発布で各地に小学校が誕生し石盤と石筆で学んだ時代';
+      cu2 = '【文化】ガス灯・鉄道開通・牛鍋など文明開化が生活を大きく変えた';
     } else if (y <= 1925) {
       p.className = 'paper meiji'; era = '大正ロマン・特別号'; ey = '大正' + (y - 1911) + '年'; bg = '號 外'; ptitle = '大正出来事新聞';
       ctitle = '■ 大正ロマン・当時の暮らしと文化';
-      cuList = ['【文化】和洋折衷の大正ロマンが花開きカフェーや活動写真が大人気に', '【生活】ラジオ放送の開始など都市部を中心にモダンな生活が広まった'];
+      cu1 = '【文化】和洋折衷の大正ロマンが花開きカフェーや活動写真が大人気に';
+      cu2 = '【生活】ラジオ放送の開始など都市部を中心にモダンな生活が広まった';
     } else if (y <= 1988) {
       p.className = 'paper showa'; era = '昭和レトロ号'; ey = '昭和' + (y - 1925) + '年'; ptitle = '昭和出来事新聞';
       var ky = y + 10;
       ctitle = '■ あなたの世代の記憶（' + ky + '年頃の流行・給食）';
-      cuList = [getTopic(ky), '【給食・放課後】先割れスプーンのソフト麺・揚げパン・瓶牛乳、駄菓子屋が身近だった時代'];
+      cu1 = getTopic(ky);
+      cu2 = '【給食・放課後】先割れスプーンのソフト麺・揚げパン・瓶牛乳、駄菓子屋が身近だった時代';
     } else if (y <= 2018) {
       p.className = 'paper heisei'; era = '平成ノスタルジー号'; ey = '平成' + (y - 1988) + '年'; ptitle = '平成出来事新聞';
       var ky = y + 10;
       ctitle = '■ あなたの世代の記憶（' + ky + '年頃の流行・給食）';
-      cuList = [getTopic(ky), '【給食・放課後】ミルメーク・冷凍みかん・きなこ揚げパン、テレビ番組の話題で盛り上がった時代'];
+      cu1 = getTopic(ky);
+      cu2 = '【給食・放課後】ミルメーク・冷凍みかん・きなこ揚げパン、テレビ番組の話題で盛り上がった時代';
     }
 
     document.getElementById('era').textContent = '★ ' + era + ' ★';
@@ -154,7 +160,7 @@
     document.getElementById('dtitle').textContent = '■ ' + m + '月' + d + '日に起きた実際の歴史的出来事';
     document.getElementById('ev').innerHTML = '<li>' + m + '月' + d + '日の歴史データを読み込み中...</li>';
     document.getElementById('ctitle').textContent = ctitle;
-    document.getElementById('cu').innerHTML = '<li>' + cuList.join('</li><li>') + '</li>';
+    document.getElementById('cu').innerHTML = '<li>' + cu1 + '</li><li>' + cu2 + '</li>';
 
     var txt = '【' + era + '】' + y + '年（' + ey + '）' + m + '月' + d + '日の新聞が発行されました！ ' + location.href + ' #あなたの出来事新聞';
     document.getElementById('xb').href = 'https://x.com' + encodeURIComponent(txt);
@@ -167,16 +173,12 @@
       .then(function(r) { return r.json(); })
       .then(function(data) {
         if (data && data.events && data.events.length > 0) {
-          var list = [], step = Math.max(1, Math.floor(data.events.length / 3));
+          var list = new Array();
+          var step = Math.max(1, Math.floor(data.events.length / 3));
           for (var i = 0; i < data.events.length && list.length < 3; i += step) {
-            list.push('【' + data.events[i].year + '年】' + data.events[i].text);
+            list.push('【' + data.events.at(i).year + '年】' + data.events.at(i).text);
           }
           document.getElementById('ev').innerHTML = '<li>' + list.join('</li><li>') + '</li>';
         }
       })
       .catch(function() {
-        document.getElementById('ev').innerHTML = '<li>' + m + '月' + d + '日は歴史が動いた特別な記念日</li>';
-      });
-  }
-</script>
-</body>
