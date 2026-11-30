@@ -1,305 +1,102 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>あなたの出来事新聞</title>
-  <style>
-    body {
-      background-color: #e8e4d9;
-      color: #1a1a1a;
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
-      margin: 0;
-      padding: 15px;
-      line-height: 1.7;
-    }
-    .container { max-width: 600px; margin: 0 auto; }
-    .newspaper {
-      background-color: #fcfbf7;
-      border: 2px solid #1a1a1a;
-      padding: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-    .newspaper.showa {
-      background-color: #efe2c6;
-      border-color: #3b2d1f;
-      color: #2b2015;
-    }
-    .newspaper.showa .extra-badge,
-    .newspaper.showa .section-title {
-      background-color: #3b2d1f;
-      color: #efe2c6;
-    }
-    .newspaper.heisei {
-      background-color: #f2f5f8;
-      border-color: #1c2b3a;
-      color: #152230;
-    }
-    .newspaper.heisei .extra-badge,
-    .newspaper.heisei .section-title {
-      background-color: #1c2b3a;
-      color: #f2f5f8;
-    }
-    .header {
-      text-align: center;
-      border-bottom: 4px double currentColor;
-      padding-bottom: 10px;
-      margin-bottom: 15px;
-    }
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      border-bottom: 1px solid currentColor;
-      padding-bottom: 4px;
-      margin-bottom: 8px;
-    }
-    .title { font-size: 26px; font-weight: bold; margin: 5px 0; }
-    .extra-badge {
-      display: inline-block;
-      background-color: #1a1a1a;
-      color: #fcfbf7;
-      padding: 2px 14px;
-      font-size: 14px;
-      font-weight: bold;
-    }
-    .input-area {
-      background-color: #efece4;
-      border: 1px solid #1a1a1a;
-      padding: 15px;
-      text-align: center;
-      margin-bottom: 15px;
-    }
-    input[type="date"] {
-      font-size: 16px;
-      padding: 8px 12px;
-      border: 1px solid #1a1a1a;
-      background-color: #fff;
-      margin-top: 8px;
-    }
-    button.generate-btn {
-      display: block;
-      width: 80%;
-      max-width: 250px;
-      margin: 12px auto 0;
-      padding: 10px;
-      background-color: #1a1a1a;
-      color: #fff;
-      font-size: 16px;
-      font-weight: bold;
-      border: none;
-    }
-    .article-area { display: none; }
-    .headline {
-      font-size: 20px;
-      font-weight: bold;
-      border-top: 2px solid currentColor;
-      border-bottom: 2px solid currentColor;
-      padding: 10px 0;
-      margin: 10px 0 15px;
-      text-align: center;
-    }
-    .days-box {
-      border: 1px solid currentColor;
-      padding: 10px;
-      text-align: center;
-      margin-bottom: 15px;
-      background-color: rgba(255,255,255,0.5);
-      font-size: 14px;
-    }
-    .days-number { font-size: 24px; font-weight: bold; text-decoration: underline; }
-    .section {
-      margin-bottom: 16px;
-      border-bottom: 1px dashed currentColor;
-      padding-bottom: 10px;
-    }
-    .section-title {
-      font-size: 15px;
-      font-weight: bold;
-      background-color: #1a1a1a;
-      color: #fff;
-      padding: 3px 8px;
-      display: inline-block;
-      margin-bottom: 8px;
-    }
-    ul.news-list { margin: 0; padding-left: 20px; font-size: 14px; }
-    ul.news-list li { margin-bottom: 6px; }
-    .action-area {
-      display: none;
-      text-align: center;
-      margin-top: 15px;
-      padding: 15px;
-      background-color: #f9f7f1;
-      border: 1px solid #1a1a1a;
-    }
-    .x-share-btn {
-      display: block;
-      width: 100%;
-      max-width: 280px;
-      margin: 0 auto;
-      padding: 12px 0;
-      background-color: #000;
-      color: #fff;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 15px;
-      border-radius: 4px;
-      font-family: sans-serif;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたの出来事新聞</title>
+<style>
+  body { background: #e8e4d9; color: #1a1a1a; font-family: serif; margin: 0; padding: 15px; line-height: 1.7; }
+  .box { max-width: 600px; margin: 0 auto; }
+  .paper { background: #fcfbf7; border: 2px solid #1a1a1a; padding: 20px; }
+  .showa { background: #efe2c6; border-color: #3b2d1f; color: #2b2015; }
+  .heisei { background: #f2f5f8; border-color: #1c2b3a; color: #152230; }
+  .head { text-align: center; border-bottom: 4px double currentColor; padding-bottom: 10px; margin-bottom: 15px; }
+  .top { display: flex; justify-content: space-between; font-size: 12px; border-bottom: 1px solid currentColor; padding-bottom: 4px; margin-bottom: 8px; }
+  .title { font-size: 26px; font-weight: bold; margin: 5px 0; }
+  .badge { display: inline-block; background: #1a1a1a; color: #fff; padding: 2px 14px; font-size: 14px; font-weight: bold; }
+  .form { background: #efece4; border: 1px solid #1a1a1a; padding: 15px; text-align: center; margin-bottom: 15px; }
+  input { font-size: 16px; padding: 8px; border: 1px solid #1a1a1a; background: #fff; margin-top: 8px; }
+  button { display: block; width: 80%; max-width: 250px; margin: 12px auto 0; padding: 10px; background: #1a1a1a; color: #fff; font-size: 16px; font-weight: bold; border: none; }
+  .news { display: none; }
+  .hl { font-size: 20px; font-weight: bold; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; padding: 10px 0; margin: 10px 0 15px; text-align: center; }
+  .days { border: 1px solid currentColor; padding: 10px; text-align: center; margin-bottom: 15px; background: rgba(255,255,255,0.5); font-size: 14px; }
+  .num { font-size: 24px; font-weight: bold; text-decoration: underline; }
+  .sec { margin-bottom: 14px; border-bottom: 1px dashed currentColor; padding-bottom: 10px; }
+  .stitle { font-size: 15px; font-weight: bold; background: #1a1a1a; color: #fff; padding: 3px 8px; display: inline-block; margin-bottom: 8px; }
+  ul { margin: 0; padding-left: 20px; font-size: 14px; }
+  .share { display: none; text-align: center; margin-top: 15px; padding: 15px; background: #f9f7f1; border: 1px solid #1a1a1a; }
+  .xbtn { display: block; width: 100%; max-width: 280px; margin: 0 auto; padding: 12px 0; background: #000; color: #fff; text-decoration: none; font-weight: bold; border-radius: 4px; font-family: sans-serif; }
+</style>
 </head>
 <body>
-<div class="container">
-  <div class="input-area">
+<div class="box">
+  <div class="form">
     <div>▼ 生年月日を選択して新聞を発行</div>
-    <input type="date" id="birthday" value="2000-05-12">
-    <button type="button" class="generate-btn" id="run-btn">号外を発行する</button>
+    <input type="date" id="bd" value="2000-05-12">
+    <button type="button" onclick="go()">号外を発行する</button>
   </div>
-
-  <div class="newspaper" id="paper">
-    <div class="header">
-      <div class="header-top">
-        <span id="era-label">記念日特別発行</span>
-        <span id="today-date">令和版</span>
-      </div>
+  <div class="paper" id="paper">
+    <div class="head">
+      <div class="top"><span id="era">記念日特別発行</span><span id="td">令和版</span></div>
       <div class="title">あなたの出来事新聞</div>
-      <div class="extra-badge" id="badge-text">号 外</div>
+      <div class="badge" id="bg">号 外</div>
     </div>
-
-    <div id="placeholder-msg" style="text-align:center; padding:30px 10px; opacity:0.7; font-size:14px;">
-      生年月日を選んで「号外を発行する」を押してください<br>
-      <span style="font-size:12px;">※昭和・平成・令和で紙面デザインが変わります</span>
-    </div>
-
-    <div class="article-area" id="article-area">
-      <div class="headline" id="headline"></div>
-      <div class="days-box">
-        <span id="era-year"></span>（<span id="birth-weekday"></span>）生まれ<br>
-        誕生から今日まで 祝・生後 <span class="days-number" id="days-count">0</span> 日目！<br>
-        <span id="next-milestone" style="font-size:12px;"></span>
-      </div>
-      <div class="section">
-        <div class="section-title">■ この月日の記念日・歴史トピック</div>
-        <ul class="news-list" id="events-list"></ul>
-      </div>
-      <div class="section">
-        <div class="section-title">■ あなたの世代の懐かし文化・給食メモ</div>
-        <ul class="news-list" id="culture-list"></ul>
-      </div>
+    <div id="msg" style="text-align:center; padding:30px 10px; opacity:0.7; font-size:14px;">生年月日を選んで「号外を発行する」を押してください</div>
+    <div class="news" id="news">
+      <div class="hl" id="hl"></div>
+      <div class="days"><span id="ey"></span>（<span id="wd"></span>）生まれ<br>誕生から今日まで 祝・生後 <span class="num" id="dc">0</span> 日目！</div>
+      <div class="sec"><div class="stitle">■ この月日の記念日・季節トピック</div><ul id="ev"></ul></div>
+      <div class="sec"><div class="stitle">■ あなたの世代の懐かし文化・給食メモ</div><ul id="cu"></ul></div>
     </div>
   </div>
-
-  <div class="action-area" id="action-area">
-    <a href="#" id="x-share-btn" class="x-share-btn" target="_blank">𝕏 この号外をポストする</a>
-    <p style="font-size:12px; color:#555; margin:8px 0 0; font-family:sans-serif;">
-      ※新聞の画面をスクショしてXに貼るとタイムラインで目立ちます！
-    </p>
+  <div class="share" id="sh">
+    <a href="#" id="xb" class="xbtn" target="_blank">𝕏 この号外をポストする</a>
+    <p style="font-size:12px; color:#555; margin:8px 0 0; font-family:sans-serif;">※画面をスクショしてXに貼るとタイムラインで目立ちます！</p>
   </div>
 </div>
-
 <script>
-  var today = new Date();
-  document.getElementById('today-date').textContent =
-    today.getFullYear() + '年' + (today.getMonth() + 1) + '月' + today.getDate() + '日発行';
+  var t = new Date();
+  document.getElementById('td').textContent = t.getFullYear() + '年' + (t.getMonth() + 1) + '月' + t.getDate() + '日発行';
 
-  function getMonthItems(m) {
-    if (m === 1) return ['元日・お正月特番が日本中を賑わせる季節', '成人の日・各地で新成人の門出を祝う式典', '阪神・淡路大震災から防災意識が高まった月（1月17日）'];
-    if (m === 2) return ['節分・豆まきと恵方巻が食卓に並ぶ季節', 'バレンタインデーでチョコレート商戦が白熱（2月14日）', '札幌雪まつりが開催され冬の観光が盛り上がる時期'];
-    if (m === 3) return ['ひな祭り・桃の節句（3月3日）', '卒業式シーズン・別れと旅立ちの季節', '春の選抜高校野球（センバツ）が甲子園で開幕'];
-    if (m === 4) return ['入学式・新学期のスタートで桜が満開の季節', 'エイプリルフール（4月1日）', '昭和の日（4月29日）・ゴールデンウィーク突入'];
-    if (m === 5) return ['憲法記念日・みどりの日・こどもの日（GW真っ只中）', '母の日・カーネーションが街を彩る季節', '5月12日は看護の日・アセロラの日・新緑の行楽シーズン'];
-    if (m === 6) return ['衣替え・夏服への切り替えシーズン', '父の日・感謝を伝える6月の恒例行事', '梅雨入り・紫陽花（あじさい）が美しく咲く季節'];
-    if (m === 7) return ['七夕・短冊に願いを込める夜（7月7日）', '海の日・夏休み突入でレジャーが本格化', '全国各地で花火大会と夏祭りがスタート'];
-    if (m === 8) return ['夏の全国高校野球選手権大会（夏の甲子園）が熱戦', '山の日（8月11日）・お盆休みで帰省ラッシュ', '終戦記念日（8月15日）・平和を祈る日'];
-    if (m === 9) return ['防災の日（9月1日）・新学期のスタート', '敬老の日・秋分の日（シルバーウィーク）', '中秋の名月・お月見団子を楽しむ季節'];
-    if (m === 10) return ['スポーツの日・秋の運動会や文化祭シーズン', 'ハロウィン（10月31日）で仮装や限定スイーツが人気', '鉄道の日（10月14日）・秋の行楽シーズン'];
-    if (m === 11) return ['文化の日（11月3日）・芸術の秋', '七五三（11月15日）・子どもの成長を祝う伝統行事', '勤労感謝の日（11月23日）・紅葉の見頃シーズン'];
-    return ['流行語大賞・今年の漢字が発表される年末の風物詩', 'クリスマス（12月24日・25日）で街が賑わう季節', '大晦日（12月31日）・紅白歌合戦と除夜の鐘'];
-  }
+  function go() {
+    var v = document.getElementById('bd').value;
+    if (!v) return alert('日付を選んでください');
+    var y = Number(v.slice(0, 4)), m = Number(v.slice(5, 7)), d = Number(v.slice(8, 10));
+    var b = new Date(y, m - 1, d);
+    var wList = '日月火水木金土';
+    var wd = wList.charAt(b.getDay()) + '曜日';
+    var p = document.getElementById('paper');
+    p.className = 'paper';
 
-  function getWeekday(d) {
-    var w = d.getDay();
-    if (w === 0) return '日曜日';
-    if (w === 1) return '月曜日';
-    if (w === 2) return '火曜日';
-    if (w === 3) return '水曜日';
-    if (w === 4) return '木曜日';
-    if (w === 5) return '金曜日';
-    return '土曜日';
-  }
-
-  function addList(ulId, items) {
-    var ul = document.getElementById(ulId);
-    ul.innerHTML = '';
-    for (var i = 0; i < items.length; i++) {
-      var li = document.createElement('li');
-      li.textContent = items.item ? items.item(i) : items.slice(i, i + 1).toString();
-      ul.appendChild(li);
-    }
-  }
-
-  document.getElementById('run-btn').addEventListener('click', function() {
-    var input = document.getElementById('birthday').value;
-    if (!input) {
-      alert('生年月日を選択してください');
-      return;
+    var era = '令和最新版', ey = '令和' + (y - 2018) + '年', cu = ['【給食】ストローレスパック牛乳や世界の料理が登場する時代', '【学校】1人1台タブレット端末と英語・プログラミング必修世代', '【流行】SNS・動画配信やスマホアプリが日常の主役に'];
+    if (y <= 1988) {
+      p.className = 'paper showa'; era = '昭和レトロ号'; ey = '昭和' + (y - 1925) + '年';
+      cu = ['【給食】ソフト麺・揚げパン・瓶の牛乳（紙フタ）が定番の時代', '【学校】土曜日も午前中まで授業（半ドン）があり黒板とチョークが主役', '【流行】ファミコンや歌番組などお茶の間でテレビを囲んだ時代'];
+    } else if (y <= 2018) {
+      p.className = 'paper heisei'; era = '平成アーカイブ号'; ey = '平成' + (y - 1988) + '年';
+      cu = ['【給食】ミルメーク・冷凍みかん・きなこ揚げパンが大人気だった時代', '【学校】完全週休2日制や「総合的な学習の時間」が導入された世代', '【流行】名作ドラマやJ-POPミリオンヒット、携帯ゲーム機が社会現象に'];
     }
 
-    var year = Number(input.slice(0, 4));
-    var month = Number(input.slice(5, 7));
-    var day = Number(input.slice(8, 10));
-    var birthDate = new Date(year, month - 1, day);
-    var weekdayStr = getWeekday(birthDate);
+    document.getElementById('era').textContent = '★ ' + era + ' ★';
+    document.getElementById('bg').textContent = era;
+    document.getElementById('hl').textContent = y + '年' + m + '月' + d + '日、新しい歴史が刻まれた日！';
+    document.getElementById('ey').textContent = ey;
+    document.getElementById('wd').textContent = wd;
 
-    var paper = document.getElementById('paper');
-    paper.classList.remove('showa', 'heisei');
+    var diff = Math.floor((t.getTime() - b.getTime()) / 86400000);
+    document.getElementById('dc').textContent = diff.toLocaleString();
 
-    var eraName = '';
-    var eraYearStr = '';
-    var cultureItems = [];
+    var ev = [m + '月' + d + '日は世界に一人だけの特別な記念日', m + '月の季節の風物詩や行事が日本各地で盛り上がる時期', '同世代の仲間たちと歩んできた歴史のスタート地点'];
+    document.getElementById('ev').innerHTML = '<li>' + ev.join('</li><li>') + '</li>';
+    document.getElementById('cu').innerHTML = '<li>' + cu.join('</li><li>') + '</li>';
 
-    if (year <= 1988) {
-      paper.classList.add('showa');
-      var sYear = year - 1925;
-      eraName = '昭和レトロ特別号';
-      eraYearStr = '昭和' + (sYear === 1 ? '元' : sYear) + '年';
-      document.getElementById('era-label').textContent = '★ 昭和レトロ復刻版 ★';
-      document.getElementById('badge-text').textContent = '昭和号外';
-      cultureItems = [
-        '【学校給食】ソフト麺・揚げパン・瓶の牛乳（紙フタ）が定番の時代',
-        '【学校生活】土曜日も午前中まで授業（半ドン）があり黒板とチョークが主役',
-        '【流行・エンタメ】ファミコンやベストテン番組などお茶の間でテレビを囲んだ時代'
-      ];
-    } else if (year <= 2018) {
-      paper.classList.add('heisei');
-      var hYear = year - 1988;
-      eraName = '平成アーカイブ号';
-      eraYearStr = '平成' + (hYear === 1 ? '元' : hYear) + '年';
-      document.getElementById('era-label').textContent = '◆ 平成アーカイブ特別版 ◆';
-      document.getElementById('badge-text').textContent = '平成号外';
-      cultureItems = [
-        '【学校給食】ミルメーク・冷凍みかん・きなこ揚げパンが大人気だった時代',
-        '【学校生活】完全週休2日制や「総合的な学習の時間」が導入された世代',
-        '【流行・エンタメ】名作ドラマやJ-POPミリオンヒット、携帯ゲーム機が社会現象に'
-      ];
-    } else {
-      var rYear = year - 2018;
-      eraName = '令和最新版号外';
-      eraYearStr = '令和' + (rYear === 1 ? '元' : rYear) + '年';
-      document.getElementById('era-label').textContent = '● 令和最新デジタル版 ●';
-      document.getElementById('badge-text').textContent = '令和号外';
-      cultureItems = [
-        '【学校給食】ストローレスパック牛乳や世界の料理メニューが登場する時代',
-        '【学校生活】1人1台タブレット端末（GIGAスクール）と英語・プログラミング必修世代',
-        '【流行・エンタメ】SNS・動画配信サービスやスマホアプリが日常の主役に'
-      ];
-    }
+    var txt = '【' + era + '】' + y + '年（' + ey + '）' + m + '月' + d + '日生まれの新聞が発行されました！生後' + diff.toLocaleString() + '日目！\n' + location.href + '\n#あなたの出来事新聞';
+    document.getElementById('xb').href = 'https://twitter.com' + encodeURIComponent(txt);
 
-    document.getElementById('headline').textContent =
-      year + '年' + month + '月' + day + '日、新しい歴史が刻まれた日！';
-    document.getElementById('era-year').textContent = eraYearStr;
-    document.getElementById('birth-weekday').textContent = weekdayStr;
-
-    var diffDays = Math.floor((today.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24));
-    document.getElementById('days-count').textContent = diffDays.toLocaleString();
-
+    document.getElementById('msg').style.display = 'none';
+    document.getElementById('news').style.display = 'block';
+    document.getElementById('sh').style.display = 'block';
+  }
+</script>
+</body>
+</html>
