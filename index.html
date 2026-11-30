@@ -4,11 +4,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>あなたの出来事新聞</title>
-<!-- デザイン用CSS（省略・全コードは上記のHTML構造に含まれます） -->
 <style>
   body { background: #e8e4d9; color: #1a1a1a; font-family: serif; margin: 0; padding: 15px; line-height: 1.7; }
   .box { max-width: 600px; margin: 0 auto; }
-  /* (スタイル定義が続きます。完全なコードはシステム制限により分割して提供しています) */
+  .form { background: #efece4; border: 1px solid #1a1a1a; padding: 15px; text-align: center; margin-bottom: 15px; }
+  input { font-size: 16px; padding: 8px; border: 1px solid #1a1a1a; background: #fff; margin-top: 8px; }
+  button { display: block; width: 80%; max-width: 250px; margin: 12px auto 0; padding: 10px; background: #1a1a1a; color: #fff; font-size: 16px; font-weight: bold; border: none; }
+  .paper { background: #ffffff; border: 2px solid #111; padding: 20px; color: #111; }
+  .head { text-align: center; border-bottom: 3px solid #111; padding-bottom: 10px; margin-bottom: 15px; }
+  .top { display: flex; justify-content: space-between; font-size: 12px; border-bottom: 1px solid #666; padding-bottom: 4px; margin-bottom: 8px; }
+  .title { font-size: 26px; font-weight: bold; margin: 5px 0; }
+  .badge { display: inline-block; background: #c9171e; color: #fff; padding: 2px 14px; font-size: 14px; font-weight: bold; }
+  .hl { font-size: 20px; font-weight: bold; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; padding: 10px 0; margin: 10px 0 15px; text-align: center; }
+  .days { border: 1px solid currentColor; padding: 10px; text-align: center; margin-bottom: 15px; background: rgba(255,255,255,0.5); font-size: 14px; }
+  .num { font-size: 24px; font-weight: bold; text-decoration: underline; }
+  .sec { margin-bottom: 14px; border-bottom: 1px dashed currentColor; padding-bottom: 10px; }
+  .stitle { font-size: 15px; font-weight: bold; background: #111; color: #fff; padding: 3px 8px; display: inline-block; margin-bottom: 8px; }
+  ul { margin: 0; padding-left: 20px; font-size: 14px; }
+  li { margin-bottom: 5px; }
+  .edo { background: #dfd1b5; border: 5px solid #22170e; color: #1f140c; }
+  .edo .badge, .edo .stitle { background: #22170e; color: #dfd1b5; }
+  .meiji { background: #ece2cc; border: 3px double #3d2817; color: #2a1b0e; }
+  .meiji .badge { background: #6b2d23; }
+  .meiji .stitle { background: #4a321f; color: #f7eedc; }
+  .showa { background: #e8d4ad; border: 4px double #3b2614; color: #2b1b0e; }
+  .showa .badge { background: #8b2518; }
+  .showa .stitle { background: #3b2614; color: #f5ebd6; }
+  .heisei { background: #f4f1e6; border: 2px solid #243447; color: #1b2836; }
+  .heisei .badge, .heisei .stitle { background: #243447; color: #fff; }
+  .news, .share { display: none; }
+  .share { text-align: center; margin-top: 15px; padding: 15px; background: #f9f7f1; border: 1px solid #1a1a1a; }
+  .xbtn { display: block; width: 100%; max-width: 280px; margin: 0 auto; padding: 12px 0; background: #000; color: #fff; text-decoration: none; font-weight: bold; border-radius: 4px; font-family: sans-serif; }
 </style>
 </head>
 <body>
@@ -18,7 +44,6 @@
     <input type="date" id="bd" value="">
     <button type="button" id="btn">号外を発行する</button>
   </div>
-  <!-- 紙面レイアウトおよびスクリプト接続部分 -->
   <div class="paper" id="paper">
     <div class="head">
       <div class="top"><span id="era">特別記念発行</span><span id="td">令和版</span></div>
@@ -33,4 +58,54 @@
       <div class="sec"><div class="stitle" id="ctitle">■ 時代の記憶・カルチャーメモ</div><ul id="cu"></ul></div>
     </div>
   </div>
+  <div class="share" id="sh">
+    <a href="#" id="xb" class="xbtn" target="_blank">𝕏 この号外をポストする</a>
+    <p style="font-size:12px; color:#555; margin:8px 0 0; font-family:sans-serif;">※スクショしてXに貼ると目立ちます！</p>
+  </div>
 </div>
+<script>
+var t = new Date();
+document.getElementById('td').textContent = t.getFullYear() + '年' + (t.getMonth() + 1) + '月' + t.getDate() + '日発行';
+
+function getTopInfo(y) {
+  if (y < 1868) return '【出来事】江戸幕府による泰平の世・参勤交代や街道の整備が進む|【ヒット曲】瓦版による流行唄（かわらばんうた）・浄瑠璃や長唄が庶民の娯楽|【文化】浮世絵や歌舞伎が全盛を迎え、伊勢参りなどの旅ブームが到来';
+  if (y < 1912) return '【出来事】文明開化で鉄道開通・郵便制度開始・富国強兵と近代化が急速に進行|【ヒット曲】軍歌や唱歌（「鉄道唱歌」など）・演歌の源流となる壮士節が流行|【文化】洋装や散切り頭、牛鍋・あんパンなど西洋文化が暮らしに定着';
+  if (y < 1926) return '【出来事】第一次世界大戦と戦後好景気・関東大震災からの復興が進む|【ヒット曲】「カチューシャの唄」「ゴンドラの唄」など大衆歌謡がレコードで普及|【文化】大正デモクラシーとモボ・モガ文化、カフェーや百貨店が大流行';
+  if (y < 1945) return '【出来事】昭和恐慌から戦時体制へ移行、ラジオ放送が全国へ普及|【ヒット曲】「東京行進曲」「影を慕いて」「リンゴの唄（戦後すぐ）」が愛唱|【文化】トーキー映画の登場や職業野球（プロ野球）の誕生で娯楽が拡大';
+  if (y < 1955) return '【出来事】戦後復興と高度経済成長の幕開け、テレビ放送開始（1953年）|【ヒット曲】美空ひばり「東京キッド」、笠置シヅ子「東京ブギウギ」が大ヒット|【文化】力道山のプロレス中継に街頭テレビへ人々が殺到、手塚治虫マンガ人気';
+  if (y < 1965) return '【出来事】東京タワー完成、東海道新幹線開通、1964年東京オリンピック開催|【ヒット曲】坂本九「上を向いて歩こう」、ザ・ピーナッツや三橋美智也が活躍|【文化】三種の神器（白黒テレビ・洗濯機・冷蔵庫）が急速に普及';
+  if (y < 1970) return '【出来事】いざなぎ景気で経済大国へ、アポロ11号月面着陸成功|【ヒット曲】ザ・タイガースなどグループサウンズ全盛、ピンキーとキラーズ|【文化】カラーテレビ・クーラー・自動車（3C）が憧れの的に、少年マガジン全盛';
+  if (y === 1970) return '【出来事】大阪万博（EXPO70）開催で6400万人が来場|【ヒット曲】皆川おさむ「黒ネコのタンゴ」、藤圭子「圭子の夢は夜ひらく」|【文化】トミカ発売、マンガ『あしたのジョー』『ドラえもん』が大人気';
+  if (y === 1971) return '【出来事】日清カップヌードル発売、マクドナルド日本1号店が銀座に開店|【ヒット曲】尾崎紀世彦「また逢う日まで」、小柳ルミ子「わたしの城下町」|【文化】特撮『仮面ライダー』放送開始、変身ベルトブームが社会現象に';
+  if (y === 1972) return '【出来事】札幌五輪開催、沖縄本土復帰、上野動物園にパンダ来日|【ヒット曲】ちあきなおみ「喝采」、小柳ルミ子「瀬戸の花嫁」、天地真理活躍|【文化】アニメ『マジンガーZ』『デビルマン』放送開始、ボーリング大流行';
+  if (y === 1973) return '【出来事】第一次オイルショック発生でトイレットペーパー買いだめ騒動|【ヒット曲】ガロ「学生街の喫茶店」、殿さまキングス「なみだの操」がヒット|【文化】『ノストラダムスの大予言』ベストセラー、ブルース・リー映画人気';
+  if (y === 1974) return '【出来事】長嶋茂雄が現役引退（「我が巨人軍は永久に不滅です」）、セブンイレブン1号店|【ヒット曲】フィンガー5「恋のダイヤル6700」、中村雅俊「ふれあい」ヒット|【文化】アニメ『宇宙戦艦ヤマト』『アルプスの少女ハイジ』放送開始';
+  if (y === 1975) return '【出来事】山陽新幹線が博多まで全線開通、沖縄国際海洋博覧会が開催|【ヒット曲】布施明「シクラメンのかほり」、荒井由実「あの日にかえりたい」|【文化】『およげ！たいやきくん』誕生、紅茶キノコが話題に';
+  if (y === 1976) return '【出来事】ロッキード事件発覚、五つ子ちゃん誕生が日本中で大きな話題に|【ヒット曲】子門真人「およげ！たいやきくん」が歴代シングル売上1位を記録|【文化】『こちら葛飾区亀有公園前派出所』連載開始、黒電話からプッシュホンへ';
+  if (y === 1977) return '【出来事】王貞治がホームラン世界記録756号達成し初の国民栄誉賞受賞|【ヒット曲】ピンク・レディー「UFO」、沢田研二「勝手にしやがれ」|【文化】スーパーカーブーム到来、カラオケスナックや布団乾燥機が大ヒット';
+  if (y === 1978) return '【出来事】成田国際空港が開港、日中平和友好条約が締結|【ヒット曲】ピンク・レディー「サウスポー」、サザンオールスターズデビュー|【文化】アーケードゲーム『スペースインベーダー』が大流行し100円玉不足に';
+  if (y === 1979) return '【出来事】ソニーが初代ウォークマンを発売し音楽を持ち歩く文化が誕生|【ヒット曲】ジュディ・オング「魅せられて」、ゴダイゴ「銀河鉄道999」|【文化】アニメ『機動戦士ガンダム』『ドラえもん』が放送開始';
+  if (y === 1980) return '【出来事】山口百恵が日本武道館で引退コンサート開催、漫才ブーム到来|【ヒット曲】松田聖子「青い珊瑚礁」、久保田早紀「異邦人」、田原俊彦デビュー|【文化】ルービックキューブ発売、ゲーム＆ウオッチやチョロQが大流行';
+  if (y === 1981) return '【出来事】神戸ポートアイランド博覧会開催、福井謙一がノーベル化学賞受賞|【ヒット曲】寺尾聰「ルビーの指環」、イモ欽トリオ「ハイスクールララバイ」|【文化】アニメ『Dr.スランプ アラレちゃん』大ヒット、「んちゃ！」が流行語に';
+  if (y === 1982) return '【出来事】東北新幹線・上越新幹線が開業、500円硬貨が発行開始|【ヒット曲】あみん「待つわ」、細川たかし「北酒場」、中森明菜デビュー|【文化】テレホンカード導入、映画『E.T.』が日本で空前の大ヒット';
+  if (y === 1983) return '【出来事】東京ディズニーランド開園、ファミリーコンピュータ（ファミコン）発売|【ヒット曲】大川栄策「さざんかの宿」、松田聖子「SWEET MEMORIES」|【文化】朝ドラ『おしん』が最高視聴率62.9％を記録、積木くずしが話題';
+  if (y === 1984) return '【出来事】一万円札（福沢諭吉）など新紙幣発行、ロス五輪開催|【ヒット曲】安全地帯「ワインレッドの心」、チェッカーズ「涙のリクエスト」ヒット|【文化】エリマキトカゲが大ブーム、『ドラゴンボール』連載開始';
+  if (y === 1985) return '【出来事】つくば科学万博開催、NTT誕生、阪神タイガース21年ぶり優勝|【ヒット曲】C-C-B「Romanticが止まらない」、中森明菜「ミ・アモーレ」|【文化】ファミコン『スーパーマリオブラザーズ』発売で社会現象に';
+  if (y === 1986) return '【出来事】男女雇用機会均等法が施行、伊豆大島・三原山が大噴火|【ヒット曲】石井明美「CHA-CHA-CHA」、中森明菜「DESIRE」、渡辺美里活躍|【文化】『ドラゴンクエスト』第1作発売、写ルンです発売でカメラが身近に';
+  if (y === 1987) return '【出来事】国鉄が分割民営化されJRグループ発足、バブル景気が本格化|【ヒット曲】瀬川瑛子「命くれない」、BOOWYや尾崎豊が若者に絶大な人気|【文化】『サラダ記念日』大ベストセラー、朝シャン（朝シャンプー）が流行';
+  if (y === 1988) return '【出来事】青函トンネルと瀬戸大橋が開通、東京ドームが開場|【ヒット曲】光GENJI「パラダイス銀河」、長渕剛「乾杯」、プリプリ活躍|【文化】『ドラゴンクエストIII』発売日に長蛇の列、ミニ四駆ブーム到来';
+  if (y === 1989) return '【出来事】昭和から平成へ改元、消費税（3％）スタート、ベルリンの壁崩壊|【ヒット曲】プリンセス プリンセス「Diamonds」、Wink「淋しい熱帯魚」|【文化】任天堂ゲームボーイ発売、イカ天（バンドブーム）が若者に大流行';
+  if (y === 1990) return '【出来事】大阪で花の万博開催、スーパーファミコン発売|【ヒット曲】B.B.クィーンズ「おどるポンポコリン」、米米CLUB「浪漫飛行」|【文化】アニメ『ちびまる子ちゃん』放送開始、ティラミスブーム到来';
+  if (y === 1991) return '【出来事】バブル経済崩壊の始まり、東京都庁が新宿へ移転、ソ連崩壊|【ヒット曲】小田和正「ラブ・ストーリーは突然に」、KAN「愛は勝つ」大ヒット|【文化】『ストリートファイターII』大流行、ジュリアナ東京がオープン';
+  if (y === 1992) return '【出来事】バルセロナ五輪で岩崎恭子が史上最年少金メダル、学校週5日制開始|【ヒット曲】米米CLUB「君がいるだけで」、Mr.Childrenデビュー|【文化】アニメ『クレヨンしんちゃん』『美少女戦士セーラームーン』放送開始';
+  if (y === 1993) return '【出来事】Jリーグ開幕で空前のサッカーブーム到来、レインボーブリッジ開通|【ヒット曲】CHAGE and ASKA「YAH YAH YAH」、ZARD「負けないで」|【文化】ナタデココやもつ鍋が大流行、ポケベルで数字メッセージが普及';
+  if (y === 1994) return '【出来事】関西国際空港が開港、プレイステーションとセガサターン発売|【ヒット曲】Mr.Children「innocent world」、篠原涼子「恋しさと せつなさと」|【文化】コギャル文化や厚底ブーツが注目、大江健三郎がノーベル文学賞受賞';
+  if (y === 1995) return '【出来事】阪神・淡路大震災発生、Windows95発売でパソコンブーム到来|【ヒット曲】DREAMS COME TRUE「LOVE LOVE LOVE」、H Jungle with tヒット|【文化】アニメ『新世紀エヴァンゲリオン』放送開始、プリクラ1号機登場';
+  if (y === 1996) return '【出来事】アトランタ五輪開催、Yahoo! JAPANサービス開始|【ヒット曲】安室奈美恵「Dont wanna cry」、globe「DEPARTURES」、スピッツ|【文化】初代『ポケモン』とたまごっち発売、ルーズソックスが大流行';
+  if (y === 1997) return '【出来事】消費税5％へ引き上げ、東京湾アクアライン開通、京都議定書採択|【ヒット曲】安室奈美恵「CAN YOU CELEBRATE?」、KinKi Kids「硝子の少年」|【文化】映画『もののけ姫』公開、ハイパーヨーヨーが小学生に大流行';
+  if (y === 1998) return '【出来事】長野冬季五輪で日本が金メダル5個、明石海峡大橋が開通|【ヒット曲】ラルク「HONEY」、GLAY「誘惑」、宇多田ヒカル「Automatic」|【文化】映画『タイタニック』大ヒット、横浜ベイスターズ38年ぶり日本一';
+  if (y === 1999) return '【出来事】iモード開始で携帯電話のネット利用が普及、2000年問題が話題|【ヒット曲】速水けんたろう・茂森あゆみ「だんご3兄弟」、嵐デビュー|【文化】『遊戯王』カードゲームが大流行、カリスマ美容師ブーム到来';
+  if (y === 2000) return '【出来事】二千円札発行、シドニー五輪で高橋尚子が女子マラソン金メダル|【ヒット曲】サザンオールスターズ「TSUNAMI」、福山雅治「桜坂」、浜崎あゆみ|【文化】PlayStation 2発売、慎吾ママのおはロック、ユニクロのフリース流行';
+  if (y === 2001) return '【出来事】USJと東京ディズニーシーが開園、イチローがMLB新人王＆MVP|【ヒット曲】宇多田ヒカル「Can You Keep A Secret?」、CHEMISTRY活躍|【文化】映画『千と千尋の神隠し』公開、ゲームボーイアドバンス発売';
+  if (y === 2002) return '【出来事】日韓ワールドカップ開催で日本中が熱狂、住民基本台帳ネット稼働|【ヒット曲】浜崎あゆみ「H」、元ちとせ「ワダツミの木」、中島美嘉が活躍|【文化】タマちゃん（アザラシ）フィーバー、デジカメが急速に普及';
+  if (y === 2003) return '【出来事】地上デジタルテレビ放送（地デジ）開始、六本木ヒルズ開業|【ヒット曲】SMAP「世界に一つだけの花」、森山直太朗「さくら（独唱）」|【文化】阪神タイガース18年ぶり優勝、韓国ドラマ『冬のソナタ』大ブーム';
