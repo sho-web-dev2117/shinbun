@@ -5,78 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>あなたの出来事新聞</title>
 <style>
-  body { background: #dcd8ce; color: #1a1a1a; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; margin: 0; padding: 15px; line-height: 1.75; }
+  body { background: #e8e4d9; color: #1a1a1a; font-family: serif; margin: 0; padding: 15px; line-height: 1.7; }
   .box { max-width: 600px; margin: 0 auto; }
-  .form { background: #f4f2ec; border: 1px solid #222; padding: 15px; text-align: center; margin-bottom: 15px; font-family: sans-serif; }
-  input { font-size: 16px; padding: 8px; border: 1px solid #222; background: #fff; margin-top: 8px; }
-  button { display: block; width: 80%; max-width: 250px; margin: 12px auto 0; padding: 10px; background: #1a1a1a; color: #fff; font-size: 16px; font-weight: bold; border: none; cursor: pointer; }
+  .form { background: #efece4; border: 1px solid #1a1a1a; padding: 15px; text-align: center; margin-bottom: 15px; }
+  input { font-size: 16px; padding: 8px; border: 1px solid #1a1a1a; background: #fff; margin-top: 8px; }
+  button { display: block; width: 80%; max-width: 250px; margin: 12px auto 0; padding: 10px; background: #1a1a1a; color: #fff; font-size: 16px; font-weight: bold; border: none; }
 
-  .paper { background: #ffffff; border: 1px solid #111; box-shadow: 0 4px 12px rgba(0,0,0,0.12); padding: 20px; color: #111; }
-  .head { text-align: center; border-bottom: 3px solid #111; padding-bottom: 12px; margin-bottom: 16px; }
-  .top { display: flex; justify-content: space-between; font-size: 11px; border-bottom: 1px solid #888; padding-bottom: 4px; margin-bottom: 10px; font-family: sans-serif; }
-  .title { font-size: 28px; font-weight: 900; letter-spacing: 0.08em; margin: 4px 0; }
-  .badge { display: inline-block; background: #c9171e; color: #fff; padding: 2px 16px; font-size: 13px; font-weight: bold; letter-spacing: 0.2em; font-family: sans-serif; }
-  .hl { font-size: 20px; font-weight: bold; border-top: 2px solid #111; border-bottom: 2px solid #111; padding: 12px 6px; margin: 12px 0 16px; text-align: center; background: #f8f8f8; }
-  .days { border: 1px solid #111; padding: 12px; text-align: center; margin-bottom: 16px; font-size: 14px; }
-  .num { font-size: 26px; font-weight: bold; color: #c9171e; }
-  .sec { margin-bottom: 16px; border-bottom: 1px solid #ccc; padding-bottom: 12px; }
-  .stitle { font-size: 14px; font-weight: bold; border-left: 4px solid #c9171e; padding-left: 8px; margin-bottom: 8px; font-family: sans-serif; }
-  ul { margin: 0; padding-left: 18px; font-size: 14px; }
-  li { margin-bottom: 6px; }
+  /* 令和（現代の本格新聞） */
+  .paper { background: #ffffff; border: 2px solid #111; padding: 20px; color: #111; }
+  .head { text-align: center; border-bottom: 3px solid #111; padding-bottom: 10px; margin-bottom: 15px; }
+  .top { display: flex; justify-content: space-between; font-size: 12px; border-bottom: 1px solid #666; padding-bottom: 4px; margin-bottom: 8px; }
+  .title { font-size: 26px; font-weight: bold; margin: 5px 0; }
+  .badge { display: inline-block; background: #c9171e; color: #fff; padding: 2px 14px; font-size: 14px; font-weight: bold; }
+  .hl { font-size: 20px; font-weight: bold; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; padding: 10px 0; margin: 10px 0 15px; text-align: center; }
+  .days { border: 1px solid currentColor; padding: 10px; text-align: center; margin-bottom: 15px; background: rgba(255,255,255,0.5); font-size: 14px; }
+  .num { font-size: 24px; font-weight: bold; text-decoration: underline; }
+  .sec { margin-bottom: 14px; border-bottom: 1px dashed currentColor; padding-bottom: 10px; }
+  .stitle { font-size: 15px; font-weight: bold; background: #111; color: #fff; padding: 3px 8px; display: inline-block; margin-bottom: 8px; }
+  ul { margin: 0; padding-left: 20px; font-size: 14px; }
 
-  .showa { background: #e8d5b0; background-image: radial-gradient(#cbb282 1px, transparent 0); background-size: 12px 12px; border: 4px double #3a2614; color: #2b1b0e; box-shadow: 3px 3px 0 #7a6248; }
-  .showa .head { border-bottom: 5px double #3a2614; }
-  .showa .top { border-bottom: 1px dashed #3a2614; font-family: serif; }
-  .showa .title { font-size: 30px; letter-spacing: 0.15em; text-shadow: 1px 1px 0 rgba(255,255,255,0.6); }
-  .showa .badge { background: #8b2518; border: 1px solid #2b1b0e; font-family: serif; border-radius: 0; }
-  .showa .hl { background: #dfd0b2; border-top: 3px double #3a2614; border-bottom: 3px double #3a2614; }
-  .showa .days { background: #f3e7ce; border: 2px solid #3a2614; }
-  .showa .num { color: #8b2518; text-decoration: underline; }
-  .showa .sec { border-bottom: 1px dashed #5c4028; }
-  .showa .stitle { background: #3a2614; color: #f3e7ce; border-left: none; padding: 3px 10px; font-family: serif; }
+  /* 昭和（濃厚レトロ） */
+  .showa { background: #e8d4ad; border: 4px double #3b2614; color: #2b1b0e; }
+  .showa .head { border-bottom: 4px double #3b2614; }
+  .showa .badge { background: #8b2518; }
+  .showa .stitle { background: #3b2614; color: #f5ebd6; }
 
-  .heisei { background: #f4f1e6; border: 2px solid #2c3e50; color: #1e2b37; }
-  .heisei .head { border-bottom: 4px double #2c3e50; }
-  .heisei .badge { background: #2c3e50; border-radius: 3px; }
-  .heisei .hl { background: #eae5d5; border-top: 2px solid #2c3e50; border-bottom: 2px solid #2c3e50; }
-  .heisei .days { background: #fcfaf2; border: 1px solid #2c3e50; border-radius: 4px; }
-  .heisei .num { color: #1d4ed8; }
-  .heisei .stitle { background: #2c3e50; color: #fff; border-left: none; padding: 3px 10px; border-radius: 2px; }
+  /* 平成（ノスタルジー） */
+  .heisei { background: #f4f1e6; border: 2px solid #243447; color: #1b2836; }
+  .heisei .head { border-bottom: 4px double #243447; }
+  .heisei .badge { background: #243447; }
+  .heisei .stitle { background: #243447; color: #fff; }
 
   .news { display: none; }
-  .share { display: none; text-align: center; margin-top: 15px; padding: 15px; background: #fff; border: 1px solid #222; font-family: sans-serif; }
-  .xbtn { display: block; width: 100%; max-width: 280px; margin: 0 auto; padding: 12px 0; background: #000; color: #fff; text-decoration: none; font-weight: bold; border-radius: 4px; }
+  .share { display: none; text-align: center; margin-top: 15px; padding: 15px; background: #f9f7f1; border: 1px solid #1a1a1a; }
+  .xbtn { display: block; width: 100%; max-width: 280px; margin: 0 auto; padding: 12px 0; background: #000; color: #fff; text-decoration: none; font-weight: bold; border-radius: 4px; font-family: sans-serif; }
 </style>
 </head>
 <body>
 <div class="box">
   <div class="form">
-    <div style="font-weight:bold;">▼ 生年月日を選択して新聞を発行</div>
+    <div>▼ 生年月日を選択して新聞を発行</div>
     <input type="date" id="bd" value="">
     <button type="button" onclick="go()">号外を発行する</button>
   </div>
   <div class="paper" id="paper">
     <div class="head">
       <div class="top"><span id="era">特別記念発行</span><span id="td">令和版</span></div>
-      <div class="title" id="ptitle">あなたの出来事新聞</div>
+      <div class="title">あなたの出来事新聞</div>
       <div class="badge" id="bg">号 外</div>
     </div>
-    <div id="msg" style="text-align:center; padding:35px 10px; opacity:0.65; font-size:14px;">生年月日を選んで「号外を発行する」を押してください</div>
+    <div id="msg" style="text-align:center; padding:30px 10px; opacity:0.7; font-size:14px;">生年月日を選んで「号外を発行する」を押してください</div>
     <div class="news" id="news">
       <div class="hl" id="hl"></div>
       <div class="days"><span id="ey"></span>（<span id="wd"></span>）生まれ<br>誕生から今日まで 祝・生後 <span class="num" id="dc">0</span> 日目</div>
-      <div class="sec"><div class="stitle" id="ntitle">■ 当時のリアル時事・ヒット曲</div><ul id="ev"></ul></div>
-      <div class="sec"><div class="stitle" id="ctitle">■ あの頃の懐かし記憶・カルチャー</div><ul id="cu"></ul></div>
+      <div class="sec"><div class="stitle">■ 当時のリアル時事・ヒット曲</div><ul id="ev"></ul></div>
+      <div class="sec"><div class="stitle">■ あの頃の懐かし記憶・カルチャー</div><ul id="cu"></ul></div>
     </div>
   </div>
   <div class="share" id="sh">
     <a href="#" id="xb" class="xbtn" target="_blank">𝕏 この号外をポストする</a>
-    <p style="font-size:12px; color:#555; margin:8px 0 0;">※画面をスクショしてXに貼るとタイムラインで目立ちます！</p>
+    <p style="font-size:12px; color:#555; margin:8px 0 0; font-family:sans-serif;">※画面をスクショしてXに貼るとタイムラインで目立ちます！</p>
   </div>
 </div>
 <script>
   var t = new Date();
-  document.getElementById('td').textContent = t.getFullYear() + '年' + (t.getMonth() + 1) + '月' + t.getDate() + '日 発行';
+  document.getElementById('td').textContent = t.getFullYear() + '年' + (t.getMonth() + 1) + '月' + t.getDate() + '日発行';
 
   function go() {
     var v = document.getElementById('bd').value;
@@ -87,104 +80,63 @@
     var p = document.getElementById('paper');
     p.className = 'paper';
 
-    var era = '令和特別号外', ey = '令和' + (y - 2018) + '年', bg = '号 外', ptitle = 'あなたの出来事新聞';
-    var ctitle = '現代カルチャー・ライフスタイル';
+    var era = '令和特別号外', ey = '令和' + (y - 2018) + '年';
+    var ev = [
+      '【時事】日経平均の最高値更新や生成AIの日常定着、自転車の青切符導入が話題に',
+      '【ヒット曲】米津玄師「IRIS OUT」、Mrs. GREEN APPLE「lulu.」、M!LK「好きすぎて滅！」が席巻',
+      '【流行】りくりゅう、ちいかわ、AI暴走、ドパガキなどがトレンド入り'
+    ];
     var cu = [
+      '【給食】ストローレスパック牛乳や世界の郷土料理が登場する現代の学校給食',
       '【学校】1人1台タブレット端末での授業やプログラミング学習が当たり前の日常',
-      '【給食】ストローレスパック牛乳や世界の郷土料理など進化した学校給食',
       '【遊び】Nintendo Switch 2やスマホゲーム、縦型ショート動画が世代の共通言語'
     ];
 
     if (y <= 1988) {
-      p.className = 'paper showa'; era = '昭和懐古・特別号'; ey = '昭和' + (y - 1925) + '年'; bg = '號 外'; ptitle = '昭和出来事新聞';
-      ctitle = '昭和の放課後・給食の記憶';
+      p.className = 'paper showa'; era = '昭和レトロ号'; ey = '昭和' + (y - 1925) + '年';
+      ev = [
+        '【世相】バブル景気や高度経済成長、お茶の間でテレビを囲んで日本中が熱狂した時代',
+        '【ヒット曲】松田聖子、中森明菜、チェッカーズ、BOOWY、ピンク・レディー、サザンが一世を風靡',
+        '【テレビ】8時だョ！全員集合、ザ・ベストテン、オレたちひょうきん族が国民的人気番組に'
+      ];
       cu = [
-        '【給食】先割れスプーンで食べたソフト麺、揚げパン、紙フタの瓶牛乳が定番であった',
-        '【放課後】駄菓子屋での10円ゲーム、牛乳瓶のフタ集め、ファミコンに夢中になった日々',
-        '【茶の間】チャンネルをガチャガチャ回すテレビ、黒電話、ラジカセから流れた歌謡曲'
+        '【給食】先割れスプーンで食べたソフト麺、揚げパン、紙フタの瓶牛乳が定番の時代',
+        '【放課後】駄菓子屋での10円ゲーム、牛乳瓶のフタ集め、ファミコン（ドラクエ・マリオ）に夢中',
+        '【暮らし】チャンネルを回すテレビ、黒電話、ラジカセから流れたカセットテープの音楽'
       ];
     } else if (y <= 2018) {
-      p.className = 'paper heisei'; era = '平成ノスタルジー号'; ey = '平成' + (y - 1988) + '年'; bg = '特別号外'; ptitle = '平成出来事新聞';
-      ctitle = '平成の放課後・懐かしメモ';
+      p.className = 'paper heisei'; era = '平成ノスタルジー号'; ey = '平成' + (y - 1988) + '年';
+      ev = [
+        '【世相】ポケベル・ガラケーからスマホへ進化し、Jリーグ開幕やSNS文化が花開いた時代',
+        '【ヒット曲】安室奈美恵、宇多田ヒカル、ミスチル、嵐、浜崎あゆみ、AKB48、米津玄師が大ヒット',
+        '【ドラマ】東京ラブストーリー、ロングバケーション、花より男子、ごくせんが社会現象に'
+      ];
       cu = [
-        '【給食】ミルメーク・冷凍みかん・きなこ揚げパン・ABCスープに歓声が上がった時代',
+        '【給食】ミルメーク、冷凍みかん、きなこ揚げパン、ABCスープに歓声が上がった時代',
         '【放課後】ゲームボーイの通信ケーブル、たまごっち、プロフィール帳やプリクラ交換',
         '【青春】着うたダウンロード、ガラケーの赤外線通信、放課後のコンビニやカラオケ'
       ];
     }
 
-    var ntitle = y + '年' + m + '月前後の時事・ヒット曲';
-    var ev = [
-      '【時事】日経平均の最高値更新や生成AIの日常定着、自転車の青切符導入が大きな話題に',
-      '【音楽】米津玄師「IRIS OUT」、Mrs. GREEN APPLE「lulu.」、M!LK「好きすぎて滅！」、HANAらが席巻',
-      '【流行】『りくりゅう』『ちいかわ（人魚の島のひみつ）』『AI暴走』『ドパガキ』がトレンド入り'
-    ];
-    if (y === 2026 && m <= 6) {
-      ev = [
-        '【時事】日経平均6.5万円突破や円相場変動、嵐の活動終了・錦織圭の引退発表が列島を駆け巡る',
-        '【音楽】米津玄師「IRIS OUT」、King Gnu「AIZO」、Mrs. GREEN APPLE「lulu.」、M!LK「好きすぎて滅！」がヒット',
-        '【流行】Switch2の話題やフィジカルAIの進化、SNS発の『滅ポーズ』や『セロガキ』がブームに'
-      ];
-    } else if (y === 2025) {
-      ntitle = '2025年（令和7年）の主要ニュース・流行';
-      ev = [
-        '【時事】大阪・関西万博の開幕、高市内閣発足、ドジャースWS連覇＆大谷翔平選手のMVP受賞が日本中を沸かせた',
-        '【文化】映画『国宝』の興収記録更新やノーベル賞W受賞など明るいニュースが紙面を飾った年',
-        '【生活】令和の米騒動や物価高対策、AIアシスタントの日常利用が一気に浸透'
-      ];
-    } else if (y >= 2020 && y <= 2024) {
-      ntitle = y + '年（令和初期）の主要ニュース・流行';
-      ev = [
-        '【時事】新しい生活様式の定着からインバウンド急回復、新紙幣発行や生成AIブームが幕開けした時代',
-        '【音楽】YOASOBI「夜に駆ける」「アイドル」、Ado「うっせぇわ」、Creepy Nuts「Bling-Bang-Bang-Born」が社会現象',
-        '【流行】『鬼滅の刃』『呪術廻戦』『推しの子』『あつまれ どうぶつの森』が国民的ブームに'
-      ];
-    } else if (y >= 2010 && y <= 2019) {
-      ntitle = y + '年（平成20年代〜30年）の世相・ヒット曲';
-      ev = [
-        '【世相】スマホとLINE・SNSの爆発的普及、東京五輪決定、平成から令和への改元ムードに包まれた時代',
-        '【音楽】AKB48、米津玄師「Lemon」、星野源「恋」、三代目JSB、RADWIMPS「前前前世」がチャート席巻',
-        '【流行】『君の名は。』『アナと雪の女王』『妖怪ウォッチ』、インスタ映えやタピオカブームが社会現象に'
-      ];
-    } else if (y >= 2000 && y <= 2009) {
-      ntitle = y + '年（平成10年代〜20年代）の世相・ヒット曲';
-      ev = [
-        '【世相】2000年問題から地デジ移行へ、携帯電話（iモード・デコメ）とmixi・ブログ全盛期',
-        '【音楽】サザン「TSUNAMI」、嵐、浜崎あゆみ、ORANGE RANGE、GReeeeN「キセキ」が着うたを席巻',
-        '【ドラマ】『花より男子』『ごくせん』『HERO』『野ブタ。をプロデュース』など高視聴率ドラマが続出'
-      ];
-    } else if (y >= 1990 && y <= 1999) {
-      ntitle = y + '年（平成初期）の世相・ヒット曲';
-      ev = [
-        '【世相】バブル崩壊後の平成不況突入、Jリーグ開幕、Windows95発売でパソコン・ネット時代が幕開け',
-        '【音楽】安室奈美恵・globe・ミスチル・スピッツ・宇多田ヒカル・GLAY・ラルクがミリオン連発',
-        '【流行】ポケベル・プリクラ・たまごっち・エアマックス狩り・ルーズソックスなどストリート文化が爆発'
-      ];
-    } else if (y >= 1980 && y <= 1989) {
-      ntitle = y + '年（昭和55年〜64年）の世相・ヒット曲';
-      ev = [
-        '【世相】バブル景気真っ只中、青函トンネル・瀬戸大橋開通、昭和から平成への歴史的転換期であった',
-        '【音楽】松田聖子・中森明菜・チェッカーズ・BOØWY・光GENJI・プリンセス プリンセスが一世を風靡',
-        '【流行】ファミコン発売でゲーム革命、『オレたちひょうきん族』『笑っていいとも！』、写ルンですが大流行'
-      ];
-    } else if (y < 1980) {
-      ntitle = y + '年（昭和40〜50年代）の世相・ヒット曲';
-      ev = [
-        '【世相】大阪万博（1970年）や沖縄返還、オイルショックを経て日本が経済大国へと駆け上がった時代',
-        '【音楽】ピンク・レディー「UFO」、山口百恵、沢田研二、キャンディーズ、サザン「勝手にシンドバッド」',
-        '【流行】『8時だョ！全員集合』『ザ・ベストテン』、スーパーカーブーム・インベーダーゲームが社会現象に'
-      ];
-    }
-
-    document.getElementById('era').textContent = era;
-    document.getElementById('ptitle').textContent = ptitle;
-    document.getElementById('bg').textContent = bg;
-    document.getElementById('hl').textContent = y + '年' + m + '月' + d + '日、新しい歴史が刻まれる';
+    document.getElementById('era').textContent = '★ ' + era + ' ★';
+    document.getElementById('bg').textContent = era;
+    document.getElementById('hl').textContent = y + '年' + m + '月' + d + '日、新しい歴史が刻まれた日！';
     document.getElementById('ey').textContent = ey;
     document.getElementById('wd').textContent = wd;
+
     var diff = Math.floor((t.getTime() - b.getTime()) / 86400000);
     document.getElementById('dc').textContent = diff.toLocaleString();
 
-    document.getElementById('ntitle').textContent = ntitle;
-    document.getElementById('ctitle').textContent = ctitle;
     document.getElementById('ev').innerHTML = '<li>' + ev.join('</li><li>') + '</li>';
+    document.getElementById('cu').innerHTML = '<li>' + cu.join('</li><li>') + '</li>';
+
+    var txt = '【' + era + '】' + y + '年（' + ey + '）' + m + '月' + d + '日生まれの新聞が発行されました！生後' + diff.toLocaleString() + '日目！\n' + location.href + '\n#あなたの出来事新聞';
+    document.getElementById('xb').href = 'https://x.com' + encodeURIComponent(txt);
+
+    document.getElementById('msg').style.display = 'none';
+    document.getElementById('news').style.display = 'block';
+    document.getElementById('sh').style.display = 'block';
+  }
+</script>
+</body>
+</html>
