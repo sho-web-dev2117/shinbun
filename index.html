@@ -11,7 +11,6 @@
   input { font-size: 16px; padding: 8px; border: 1px solid #1a1a1a; background: #fff; margin-top: 8px; }
   button { display: block; width: 80%; max-width: 250px; margin: 12px auto 0; padding: 10px; background: #1a1a1a; color: #fff; font-size: 16px; font-weight: bold; border: none; }
 
-  /* 令和（現代の本格新聞） */
   .paper { background: #ffffff; border: 2px solid #111; padding: 20px; color: #111; }
   .head { text-align: center; border-bottom: 3px solid #111; padding-bottom: 10px; margin-bottom: 15px; }
   .top { display: flex; justify-content: space-between; font-size: 12px; border-bottom: 1px solid #666; padding-bottom: 4px; margin-bottom: 8px; }
@@ -24,13 +23,11 @@
   .stitle { font-size: 15px; font-weight: bold; background: #111; color: #fff; padding: 3px 8px; display: inline-block; margin-bottom: 8px; }
   ul { margin: 0; padding-left: 20px; font-size: 14px; }
 
-  /* 昭和（濃厚レトロ） */
   .showa { background: #e8d4ad; border: 4px double #3b2614; color: #2b1b0e; }
   .showa .head { border-bottom: 4px double #3b2614; }
   .showa .badge { background: #8b2518; }
   .showa .stitle { background: #3b2614; color: #f5ebd6; }
 
-  /* 平成（ノスタルジー） */
   .heisei { background: #f4f1e6; border: 2px solid #243447; color: #1b2836; }
   .heisei .head { border-bottom: 4px double #243447; }
   .heisei .badge { background: #243447; }
@@ -130,7 +127,7 @@
     document.getElementById('ev').innerHTML = '<li>' + ev.join('</li><li>') + '</li>';
     document.getElementById('cu').innerHTML = '<li>' + cu.join('</li><li>') + '</li>';
 
-    var txt = '【' + era + '】' + y + '年（' + ey + '）' + m + '月' + d + '日生まれの新聞が発行されました！生後' + diff.toLocaleString() + '日目！\n' + location.href + '\n#あなたの出来事新聞';
+    var txt = '【' + era + '】' + y + '年（' + ey + '）' + m + '月' + d + '日生まれの新聞が発行されました！生後' + diff.toLocaleString() + '日目！ ' + location.href + ' #あなたの出来事新聞';
     document.getElementById('xb').href = 'https://x.com' + encodeURIComponent(txt);
 
     document.getElementById('msg').style.display = 'none';
