@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>あなたの出来事新聞</title>
+  <style>
+    body { background-color: #e8e4d9; color: #1a1a1a; font-family: serif; margin: 0; padding: 15px; line-height: 1.7; }
+    .container { max-width: 600px; margin: 0 auto; }
+    .newspaper { background-color: #f9f7f1; border: 2px solid #1a1a1a; padding: 20px; }
+    .header { text-align: center; border-bottom: 4px double #1a1a1a; padding-bottom: 10px; margin-bottom: 15px; }
+    .header-top { display: flex; justify-content: space-between; font-size: 12px; border-bottom: 1px solid #1a1a1a; padding-bottom: 4px; margin-bottom: 8px; }
+    .title { font-size: 26px; font-weight: bold; margin: 5px 0; }
+    .extra-badge { display: inline-block; background-color: #1a1a1a; color: #f9f7f1; padding: 2px 14px; font-size: 14px; font-weight: bold; }
+    .input-area { background-color: #efece4; border: 1px solid #1a1a1a; padding: 15px; text-align: center; margin-bottom: 15px; }
+    input[type="date"] { font-size: 16px; padding: 8px 12px; border: 1px solid #1a1a1a; background-color: #fff; margin-top: 8px; }
+    button.generate-btn { display: block; width: 80%; max-width: 250px; margin: 12px auto 0; padding: 10px; background-color: #1a1a1a; color: #f9f7f1; font-size: 16px; font-weight: bold; border: none; }
+    .article-area { display: none; }
+    .headline { font-size: 20px; font-weight: bold; border-top: 2px solid #1a1a1a; border-bottom: 2px solid #1a1a1a; padding: 10px 0; margin: 10px 0 15px; text-align: center; }
+    .days-box { border: 1px solid #1a1a1a; padding: 10px; text-align: center; margin-bottom: 15px; background-color: #fffdf8; font-size: 14px; }
+    .days-number { font-size: 24px; font-weight: bold; text-decoration: underline; }
+    .section { margin-bottom: 16px; border-bottom: 1px dashed #666; padding-bottom: 10px; }
+    .section-title { font-size: 15px; font-weight: bold; background-color: #1a1a1a; color: #f9f7f1; padding: 3px 8px; display: inline-block; margin-bottom: 8px; }
+    ul.news-list { margin: 0; padding-left: 20px; font-size: 14px; }
+    ul.news-list li { margin-bottom: 6px; }
+    .action-area { display: none; text-align: center; margin-top: 15px; padding: 15px; background-color: #f9f7f1; border: 1px solid #1a1a1a; }
+    .x-share-btn { display: block; width: 100%; max-width: 280px; margin: 0 auto; padding: 12px 0; background-color: #000; color: #fff; text-decoration: none; font-weight: bold; font-size: 15px; border-radius: 4px; font-family: sans-serif; }
+    .loading { text-align: center; font-weight: bold; display: none; padding: 20px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="input-area">
+    <div>▼ 生年月日を選択して新聞を発行</div>
+    <input type="date" id="birthday" value="2000-05-12">
+    <button class="generate-btn" onclick="createNewspaper()">号外を発行する</button>
+  </div>
+  <div class="loading" id="loading">紙面を印刷中...</div>
+  <div class="newspaper">
+    <div class="header">
+      <div class="header-top"><span>記念日特別発行</span><span id="today-date">令和版</span></div>
+      <div class="title">あなたの出来事新聞</div>
+      <div class="extra-badge">号 外</div>
+    </div>
+    <div id="placeholder-msg" style="text-align:center; padding:30px 10px; color:#555; font-size:14px;">生年月日を選んで「号外を発行する」を押してください</div>
+    <div class="article-area" id="article-area">
+      <div class="headline" id="headline"></div>
+      <div class="days-box">
+        <span id="birth-weekday"></span>生まれ・誕生から今日まで<br>
+        祝・生後 <span class="days-number" id="days-count">0</span> 日目！
+      </div>
+      <div class="section">
+        <div class="section-title">■ この日に起きた主な出来事</div>
+        <ul class="news-list" id="events-list"></ul>
+      </div>
+      <div class="section">
+        <div class="section-title">■ 同じ誕生日の著名人・偉人</div>
+        <ul class="news-list" id="birthdays-list"></ul>
+      </div>
+    </div>
+  </div>
+  <div class="action-area" id="action-area">
+    <a href="#" id="x-share-btn" class="x-share-btn" target="_blank">𝕏 この号外をポストする</a>
+    <p style="font-size:12px; color:#555; margin:8px 0 0; font-family:sans-serif;">
+      ※新聞の画面をスクショしてXに貼るとタイムラインで目立ちます！
+    </p>
+  </div>
+</div>
+<script>
+  const today = new Date();
+  document.getElementById('today-date').textContent = today.getFullYear() + '年' + (today.getMonth() + 1) + '月' + today.getDate() + '日発行';
+
+  function createNewspaper() {
+    const input = document.getElementById('birthday').value;
+    if (!input) return alert('生年月日を選択してください');
+    const parts = input.split('-');
+    const year = Number(parts.at(0));
+    const month = Number(parts.at(1));
+    const day = Number(parts.at(2));
+    const birthDate = new Date(year, month - 1, day);
+    const weekdays = ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'];
+    const weekdayStr = weekdays.at(birthDate.getDay());
+
+    document.getElementById('placeholder-msg').style.display = 'none';
+    document.getElementById('article-area').style.display = 'none';
+    document.getElementById('action-area').style.display = 'none';
+    document.getElementById('loading').style.display = 'block';
+
+    document.getElementById('headline').textContent = year + '年' + month + '月' + day + '日、世界が動いた日！';
+    document.getElementById('birth-weekday').textContent = weekdayStr;
+
+    const diffDays = Math.floor((today.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24));
+    document.getElementById('days-count').textContent = diffDays.toLocaleString();
+
+    const url = 'https://wikipedia.org' + encodeURIComponent(month + '月' + day + '日') + '&format=json&origin=*&prop=text';
+
+    fetch(url)
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        const doc = new DOMParser().parseFromString(data.parse.text['*'], 'text/html');
+        renderList('events-list', extractListItems(doc, 'できごと'), 5);
+        renderList('birthdays-list', extractListItems(doc, '誕生日'), 5);
+
+        const shareText = '【号外】' + year + '年' + month + '月' + day + '日生まれの私の新聞が発行されました！\n誕生から生後' + diffDays.toLocaleString() + '日目！\n\n' + window.location.href + '\n#あなたの出来事新聞';
+        document.getElementById('x-share-btn').href = 'https://twitter.com' + encodeURIComponent(shareText);
+
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('article-area').style.display = 'block';
+        document.getElementById('action-area').style.display = 'block';
+      })
+      .catch(function(err) {
+        alert('エラー詳細: ' + err.message);
+        document.getElementById('loading').style.display = 'none';
+      });
+  }
+
+  function extractListItems(doc, sectionName) {
+    const headings = doc.querySelectorAll('h2, h3');
+    let targetUl = null;
+    for (let i = 0; i < headings.length; i++) {
+      const h = headings.item(i);
+      if (h.textContent.includes(sectionName)) {
+        let next = (h.parentElement && h.parentElement.classList.contains('mw-heading')) ? h.parentElement.nextElementSibling : h.nextElementSibling;
+        while (next) {
+          if (next.tagName === 'UL') { targetUl = next; break; }
+          if (next.tagName === 'H2' || (next.classList && next.classList.contains('mw-heading2'))) break;
+          next = next.nextElementSibling;
+        }
+        if (targetUl) break;
+      }
+    }
+    if (!targetUl) return ['情報が見つかりませんでした'];
+    const items = [];
+    targetUl.querySelectorAll('li').forEach(function(li) {
+      const text = li.textContent.replace(/\[\d+\]/g, '').trim();
+      if (text) items.push(text);
+    });
+    return items.sort(function() { return 0.5 - Math.random(); });
+  }
+
+  function renderList(elementId, items, limit) {
+    const ul = document.getElementById(elementId);
+    ul.innerHTML = '';
+    items.slice(0, limit).forEach(function(text) {
+      const li = document.createElement('li');
+      li.textContent = text;
+      ul.appendChild(li);
+    });
+  }
+</script>
+</body>
+</html>
