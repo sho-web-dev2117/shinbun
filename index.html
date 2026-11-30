@@ -11,9 +11,8 @@
   input { font-size: 16px; padding: 8px; border: 1px solid #222; background: #fff; margin-top: 8px; }
   button { display: block; width: 80%; max-width: 250px; margin: 12px auto 0; padding: 10px; background: #1a1a1a; color: #fff; font-size: 16px; font-weight: bold; border: none; cursor: pointer; }
 
-  /* 基本（令和：現代の本格新聞スタイル） */
   .paper { background: #ffffff; border: 1px solid #111; box-shadow: 0 4px 12px rgba(0,0,0,0.12); padding: 20px; color: #111; }
-  .head { text-align: center; border-bottom: 3px solid #111; padding-bottom: 12px; margin-bottom: 16px; position: relative; }
+  .head { text-align: center; border-bottom: 3px solid #111; padding-bottom: 12px; margin-bottom: 16px; }
   .top { display: flex; justify-content: space-between; font-size: 11px; border-bottom: 1px solid #888; padding-bottom: 4px; margin-bottom: 10px; font-family: sans-serif; }
   .title { font-size: 28px; font-weight: 900; letter-spacing: 0.08em; margin: 4px 0; }
   .badge { display: inline-block; background: #c9171e; color: #fff; padding: 2px 16px; font-size: 13px; font-weight: bold; letter-spacing: 0.2em; font-family: sans-serif; }
@@ -25,7 +24,6 @@
   ul { margin: 0; padding-left: 18px; font-size: 14px; }
   li { margin-bottom: 6px; }
 
-  /* 昭和：わら半紙・濃厚レトロスタイル */
   .showa { background: #e8d5b0; background-image: radial-gradient(#cbb282 1px, transparent 0); background-size: 12px 12px; border: 4px double #3a2614; color: #2b1b0e; box-shadow: 3px 3px 0 #7a6248; }
   .showa .head { border-bottom: 5px double #3a2614; }
   .showa .top { border-bottom: 1px dashed #3a2614; font-family: serif; }
@@ -37,7 +35,6 @@
   .showa .sec { border-bottom: 1px dashed #5c4028; }
   .showa .stitle { background: #3a2614; color: #f3e7ce; border-left: none; padding: 3px 10px; font-family: serif; }
 
-  /* 平成：少し日焼けした新聞紙・ノスタルジックスタイル */
   .heisei { background: #f4f1e6; border: 2px solid #2c3e50; color: #1e2b37; }
   .heisei .head { border-bottom: 4px double #2c3e50; }
   .heisei .badge { background: #2c3e50; border-radius: 3px; }
@@ -138,7 +135,7 @@
     } else if (y >= 2020 && y <= 2024) {
       ntitle = y + '年（令和初期）の主要ニュース・流行';
       ev = [
-        '【時事】新しい生活様式からインバウンド急回復、新紙幣発行や生成AIブームが幕開けした時代',
+        '【時事】新しい生活様式の定着からインバウンド急回復、新紙幣発行や生成AIブームが幕開けした時代',
         '【音楽】YOASOBI「夜に駆ける」「アイドル」、Ado「うっせぇわ」、Creepy Nuts「Bling-Bang-Bang-Born」が社会現象',
         '【流行】『鬼滅の刃』『呪術廻戦』『推しの子』『あつまれ どうぶつの森』が国民的ブームに'
       ];
@@ -160,7 +157,7 @@
       ntitle = y + '年（平成初期）の世相・ヒット曲';
       ev = [
         '【世相】バブル崩壊後の平成不況突入、Jリーグ開幕、Windows95発売でパソコン・ネット時代が幕開け',
-        '【音楽】安室奈美恵・globe・ミスチル・スピッツ・宇多田ヒカル・GLAY・L\'Arc〜en〜Cielがミリオン連発',
+        '【音楽】安室奈美恵・globe・ミスチル・スピッツ・宇多田ヒカル・GLAY・ラルクがミリオン連発',
         '【流行】ポケベル・プリクラ・たまごっち・エアマックス狩り・ルーズソックスなどストリート文化が爆発'
       ];
     } else if (y >= 1980 && y <= 1989) {
@@ -190,3 +187,4 @@
 
     document.getElementById('ntitle').textContent = ntitle;
     document.getElementById('ctitle').textContent = ctitle;
+    document.getElementById('ev').innerHTML = '<li>' + ev.join('</li><li>') + '</li>';
