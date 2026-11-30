@@ -92,11 +92,12 @@
     const diffDays = Math.floor((today.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24));
     document.getElementById('days-count').textContent = diffDays.toLocaleString();
 
-    const url = 'https://wikipedia.org' + encodeURIComponent(month + '月' + day + '日') + '&format=json&origin=*&prop=text';
-
-    fetch(url)
-      .then(function(res) { return res.json(); })
-      .then(function(data) {
+    const cbName = 'wikiCb_' + Date.now();
+    window[cbName] = function(data) {
+      delete window[cbName];
+      const old = document.getElementById(cbName);
+      if (old) old.remove();
+      try {
         const doc = new DOMParser().parseFromString(data.parse.text['*'], 'text/html');
         renderList('events-list', extractListItems(doc, 'できごと'), 5);
         renderList('birthdays-list', extractListItems(doc, '誕生日'), 5);
@@ -107,11 +108,16 @@
         document.getElementById('loading').style.display = 'none';
         document.getElementById('article-area').style.display = 'block';
         document.getElementById('action-area').style.display = 'block';
-      })
-      .catch(function(err) {
-        alert('エラー詳細: ' + err.message);
+      } catch (e) {
+        alert('解析エラー: ' + e.message);
         document.getElementById('loading').style.display = 'none';
-      });
+      }
+    };
+
+    const script = document.createElement('script');
+    script.id = cbName;
+    script.src = 'https://wikipedia.org' + encodeURIComponent(month + '月' + day + '日') + '&format=json&prop=text&callback=' + cbName;
+    document.body.appendChild(script);
   }
 
   function extractListItems(doc, sectionName) {
