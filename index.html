@@ -15,10 +15,13 @@
   .title { font-size: 26px; font-weight: bold; margin: 5px 0; }
   .badge { display: inline-block; background: #1a1a1a; color: #fff; padding: 2px 14px; font-size: 14px; font-weight: bold; }
   .form { background: #efece4; border: 1px solid #1a1a1a; padding: 15px; text-align: center; margin-bottom: 15px; }
-  input { font-size: 16px; padding: 8px; border: 1px solid #1a1a1a; background: #fff; margin-top: 8px; }
+  input { font-size: 15px; padding: 8px; border: 1px solid #1a1a1a; background: #fff; margin-top: 6px; max-width: 90%; }
   button { display: block; width: 80%; max-width: 250px; margin: 12px auto 0; padding: 10px; background: #1a1a1a; color: #fff; font-size: 16px; font-weight: bold; border: none; }
   .news { display: none; }
   .hl { font-size: 20px; font-weight: bold; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; padding: 10px 0; margin: 10px 0 15px; text-align: center; }
+  .pbox { display: none; text-align: center; margin-bottom: 15px; border: 1px solid currentColor; padding: 6px; background: #fff; }
+  .pbox img { max-width: 100%; max-height: 260px; object-fit: cover; display: block; margin: 0 auto; }
+  .pcap { font-size: 12px; margin-top: 4px; color: #333; }
   .days { border: 1px solid currentColor; padding: 10px; text-align: center; margin-bottom: 15px; background: rgba(255,255,255,0.5); font-size: 14px; }
   .num { font-size: 24px; font-weight: bold; text-decoration: underline; }
   .sec { margin-bottom: 14px; border-bottom: 1px dashed currentColor; padding-bottom: 10px; }
@@ -31,8 +34,10 @@
 <body>
 <div class="box">
   <div class="form">
-    <div>▼ 生年月日を選択して新聞を発行</div>
-    <input type="date" id="bd" value="2000-05-12">
+    <div>▼ 生年月日を選択（必須）</div>
+    <input type="date" id="bd" value="">
+    <div style="margin-top:10px; font-size:13px;">▼ 記念写真を載せる（任意）</div>
+    <input type="file" id="ph" accept="image/*">
     <button type="button" onclick="go()">号外を発行する</button>
   </div>
   <div class="paper" id="paper">
@@ -44,8 +49,9 @@
     <div id="msg" style="text-align:center; padding:30px 10px; opacity:0.7; font-size:14px;">生年月日を選んで「号外を発行する」を押してください</div>
     <div class="news" id="news">
       <div class="hl" id="hl"></div>
+      <div class="pbox" id="pbox"><img id="pimg"><div class="pcap">▲ 本日の主役・記念の一枚</div></div>
       <div class="days"><span id="ey"></span>（<span id="wd"></span>）生まれ<br>誕生から今日まで 祝・生後 <span class="num" id="dc">0</span> 日目！</div>
-      <div class="sec"><div class="stitle">■ この月日の記念日・季節トピック</div><ul id="ev"></ul></div>
+      <div class="sec"><div class="stitle">■ 誕生年代の流行・ヒット文化</div><ul id="ev"></ul></div>
       <div class="sec"><div class="stitle">■ あなたの世代の懐かし文化・給食メモ</div><ul id="cu"></ul></div>
     </div>
   </div>
@@ -55,43 +61,53 @@
   </div>
 </div>
 <script>
-  var t = new Date();
+  var t = new Date(), imgUrl = '';
   document.getElementById('td').textContent = t.getFullYear() + '年' + (t.getMonth() + 1) + '月' + t.getDate() + '日発行';
-
+  document.getElementById('ph').onchange = function(e) {
+    var f = e.target.files[0];
+    if (f) { var r = new FileReader(); r.onload = function(ev) { imgUrl = ev.target.result; }; r.readAsDataURL(f); }
+    else { imgUrl = ''; }
+  };
   function go() {
     var v = document.getElementById('bd').value;
     if (!v) return alert('日付を選んでください');
     var y = Number(v.slice(0, 4)), m = Number(v.slice(5, 7)), d = Number(v.slice(8, 10));
     var b = new Date(y, m - 1, d);
-    var wList = '日月火水木金土';
-    var wd = wList.charAt(b.getDay()) + '曜日';
+    var wd = '日月火水木金土'.charAt(b.getDay()) + '曜日';
     var p = document.getElementById('paper');
     p.className = 'paper';
 
-    var era = '令和最新版', ey = '令和' + (y - 2018) + '年', cu = ['【給食】ストローレスパック牛乳や世界の料理が登場する時代', '【学校】1人1台タブレット端末と英語・プログラミング必修世代', '【流行】SNS・動画配信やスマホアプリが日常の主役に'];
+    var era = '令和最新版', ey = '令和' + (y - 2018) + '年', cu = ['【給食】ストローレス牛乳や世界の料理が登場する時代', '【学校】1人1台タブレット端末とプログラミング必修世代', '【流行】SNS・ショート動画やスマホアプリが日常の主役に'];
     if (y <= 1988) {
       p.className = 'paper showa'; era = '昭和レトロ号'; ey = '昭和' + (y - 1925) + '年';
-      cu = ['【給食】ソフト麺・揚げパン・瓶の牛乳（紙フタ）が定番の時代', '【学校】土曜日も午前中まで授業（半ドン）があり黒板とチョークが主役', '【流行】ファミコンや歌番組などお茶の間でテレビを囲んだ時代'];
+      cu = ['【給食】ソフト麺・揚げパン・瓶牛乳（紙フタ）が定番の時代', '【学校】土曜日も午前授業（半ドン）があり黒板とチョークが主役', '【流行】ファミコンや歌番組などお茶の間でテレビを囲んだ時代'];
     } else if (y <= 2018) {
       p.className = 'paper heisei'; era = '平成アーカイブ号'; ey = '平成' + (y - 1988) + '年';
-      cu = ['【給食】ミルメーク・冷凍みかん・きなこ揚げパンが大人気だった時代', '【学校】完全週休2日制や「総合的な学習の時間」が導入された世代', '【流行】名作ドラマやJ-POPミリオンヒット、携帯ゲーム機が社会現象に'];
+      cu = ['【給食】ミルメーク・冷凍みかん・きなこ揚げパンが大人気', '【学校】完全週休2日制や「総合的な学習の時間」が導入', '【流行】名作ドラマやCDミリオンヒット、携帯ゲーム機が社会現象に'];
     }
+
+    var ev = ['【世相】AIやデジタル技術が進化し新しい働き方が広がった時代', '【音楽】ストリーミング再生やネット発のヒット曲が次々誕生', '【話題】' + m + '月' + d + '日は世界に一人だけの特別な記念日'];
+    if (y < 1980) ev = ['【世相】高度経済成長から安定成長へ、テレビと週刊誌が娯楽の中心', '【音楽】歌謡曲やニューミュージックの名曲が数多く生まれた時代', '【話題】スーパーカーブームやインベーダーゲームが社会現象に'];
+    else if (y < 1990) ev = ['【世相】日本が活気に満ち溢れ、トレンディドラマや漫才ブームが到来', '【音楽】アイドル全盛期とバンドブーム、レコードからCDへ移行', '【話題】ファミコン発売で家庭用ゲーム文化が一気に花開いた時代'];
+    else if (y < 2000) ev = ['【世相】Jリーグ開幕やポケベル・PHSなど新しい通信文化が普及', '【音楽】小室ファミリーやビーイング系などCDミリオン連発の黄金期', '【話題】プリクラやたまごっちが大流行しストリート文化が全盛に'];
+    else if (y < 2010) ev = ['【世相】携帯電話の普及とインターネット・ブログ文化が一気に拡大', '【音楽】着うた全盛期、多様なジャンルのJ-POPやロックがチャート席巻', '【話題】地上デジタル放送への移行やSNSの黎明期を迎えた時代'];
+    else if (y < 2020) ev = ['【世相】スマートフォンとSNSが普及し誰もが発信者になれる時代に', '【音楽】ボカロ文化やアイドル戦国時代、動画サイト発のヒットが急増', '【話題】フリマアプリやキャッシュレス決済など生活が一変した10年'];
 
     document.getElementById('era').textContent = '★ ' + era + ' ★';
     document.getElementById('bg').textContent = era;
     document.getElementById('hl').textContent = y + '年' + m + '月' + d + '日、新しい歴史が刻まれた日！';
     document.getElementById('ey').textContent = ey;
     document.getElementById('wd').textContent = wd;
-
     var diff = Math.floor((t.getTime() - b.getTime()) / 86400000);
     document.getElementById('dc').textContent = diff.toLocaleString();
-
-    var ev = [m + '月' + d + '日は世界に一人だけの特別な記念日', m + '月の季節の風物詩や行事が日本各地で盛り上がる時期', '同世代の仲間たちと歩んできた歴史のスタート地点'];
     document.getElementById('ev').innerHTML = '<li>' + ev.join('</li><li>') + '</li>';
     document.getElementById('cu').innerHTML = '<li>' + cu.join('</li><li>') + '</li>';
 
+    if (imgUrl) { document.getElementById('pimg').src = imgUrl; document.getElementById('pbox').style.display = 'block'; }
+    else { document.getElementById('pbox').style.display = 'none'; }
+
     var txt = '【' + era + '】' + y + '年（' + ey + '）' + m + '月' + d + '日生まれの新聞が発行されました！生後' + diff.toLocaleString() + '日目！\n' + location.href + '\n#あなたの出来事新聞';
-    document.getElementById('xb').href = 'https://twitter.com' + encodeURIComponent(txt);
+    document.getElementById('xb').href = 'https://x.com' + encodeURIComponent(txt);
 
     document.getElementById('msg').style.display = 'none';
     document.getElementById('news').style.display = 'block';
