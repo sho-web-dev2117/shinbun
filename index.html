@@ -43,7 +43,7 @@
     <div>▼ 生年月日（または歴史上の日付）を選択</div>
     <input type="date" id="bd" value="">
     <!-- ▼入力フォーム追加目印 -->
-    <button type="button" id="btn">号外を発行する</button>
+    <button type="button" id="btn" onclick="showNews()">号外を発行する</button>
   </div>
   <div class="paper" id="paper">
     <div class="head">
@@ -66,8 +66,12 @@
   </div>
 </div>
 <script>
-var t = new Date();
-document.getElementById('td').textContent = t.getFullYear() + '年' + (t.getMonth() + 1) + '月' + t.getDate() + '日発行';
+function setToday() {
+  var t = new Date();
+  var str = t.getFullYear() + '年' + (t.getMonth() + 1) + '月' + t.getDate() + '日発行';
+  document.getElementById('td').textContent = str;
+}
+setToday();
 
 function getTopInfo(y) {
   if (y < 1868) return '【出来事】江戸幕府による泰平の世・参勤交代や街道の整備が進む|【ヒット曲】瓦版による流行唄（かわらばんうた）・浄瑠璃や長唄が庶民の娯楽|【文化】浮世絵や歌舞伎が全盛を迎え、伊勢参りなどの旅ブームが到来';
