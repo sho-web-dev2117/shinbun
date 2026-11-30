@@ -11,6 +11,7 @@
   input { font-size: 16px; padding: 8px; border: 1px solid #1a1a1a; background: #fff; margin-top: 8px; }
   button { display: block; width: 80%; max-width: 250px; margin: 12px auto 0; padding: 10px; background: #1a1a1a; color: #fff; font-size: 16px; font-weight: bold; border: none; }
 
+  /* 令和（現代の本格新聞） */
   .paper { background: #ffffff; border: 2px solid #111; padding: 20px; color: #111; }
   .head { text-align: center; border-bottom: 3px solid #111; padding-bottom: 10px; margin-bottom: 15px; }
   .top { display: flex; justify-content: space-between; font-size: 12px; border-bottom: 1px solid #666; padding-bottom: 4px; margin-bottom: 8px; }
@@ -22,12 +23,27 @@
   .sec { margin-bottom: 14px; border-bottom: 1px dashed currentColor; padding-bottom: 10px; }
   .stitle { font-size: 15px; font-weight: bold; background: #111; color: #fff; padding: 3px 8px; display: inline-block; margin-bottom: 8px; }
   ul { margin: 0; padding-left: 20px; font-size: 14px; }
+  li { margin-bottom: 6px; }
 
+  /* 江戸（瓦版スタイル） */
+  .edo { background: #dfd1b5; border: 5px solid #22170e; color: #1f140c; }
+  .edo .head { border-bottom: 4px solid #22170e; }
+  .edo .badge { background: #22170e; color: #dfd1b5; }
+  .edo .stitle { background: #22170e; color: #dfd1b5; }
+
+  /* 明治・大正（レトロ活版スタイル） */
+  .meiji { background: #ece2cc; border: 3px double #3d2817; color: #2a1b0e; }
+  .meiji .head { border-bottom: 3px double #3d2817; }
+  .meiji .badge { background: #6b2d23; }
+  .meiji .stitle { background: #4a321f; color: #f7eedc; }
+
+  /* 昭和（濃厚レトロ） */
   .showa { background: #e8d4ad; border: 4px double #3b2614; color: #2b1b0e; }
   .showa .head { border-bottom: 4px double #3b2614; }
   .showa .badge { background: #8b2518; }
   .showa .stitle { background: #3b2614; color: #f5ebd6; }
 
+  /* 平成（ノスタルジー） */
   .heisei { background: #f4f1e6; border: 2px solid #243447; color: #1b2836; }
   .heisei .head { border-bottom: 4px double #243447; }
   .heisei .badge { background: #243447; }
@@ -41,22 +57,22 @@
 <body>
 <div class="box">
   <div class="form">
-    <div>▼ 生年月日を選択して新聞を発行</div>
+    <div>▼ 生年月日（または歴史上の日付）を選択</div>
     <input type="date" id="bd" value="">
     <button type="button" onclick="go()">号外を発行する</button>
   </div>
   <div class="paper" id="paper">
     <div class="head">
       <div class="top"><span id="era">特別記念発行</span><span id="td">令和版</span></div>
-      <div class="title">あなたの出来事新聞</div>
+      <div class="title" id="ptitle">あなたの出来事新聞</div>
       <div class="badge" id="bg">号 外</div>
     </div>
-    <div id="msg" style="text-align:center; padding:30px 10px; opacity:0.7; font-size:14px;">生年月日を選んで「号外を発行する」を押してください</div>
+    <div id="msg" style="text-align:center; padding:30px 10px; opacity:0.7; font-size:14px;">日付を選んで「号外を発行する」を押してください</div>
     <div class="news" id="news">
       <div class="hl" id="hl"></div>
-      <div class="days"><span id="ey"></span>（<span id="wd"></span>）生まれ<br>誕生から今日まで 祝・生後 <span class="num" id="dc">0</span> 日目</div>
-      <div class="sec"><div class="stitle">■ 当時のリアル時事・ヒット曲</div><ul id="ev"></ul></div>
-      <div class="sec"><div class="stitle">■ あの頃の懐かし記憶・カルチャー</div><ul id="cu"></ul></div>
+      <div class="days"><span id="ey"></span>（<span id="wd"></span>）<br>あの日から今日まで 経過日数 <span class="num" id="dc">0</span> 日目</div>
+      <div class="sec"><div class="stitle" id="dtitle">■ この月日に起きた歴史的出来事</div><ul id="ev"></ul></div>
+      <div class="sec"><div class="stitle" id="ctitle">■ 時代の記憶・カルチャーメモ</div><ul id="cu"></ul></div>
     </div>
   </div>
   <div class="share" id="sh">
@@ -68,6 +84,81 @@
   var t = new Date();
   document.getElementById('td').textContent = t.getFullYear() + '年' + (t.getMonth() + 1) + '月' + t.getDate() + '日発行';
 
+  var kidDb = {
+    1955: ['【小学生時代・1955年頃】街頭テレビで力道山のプロレス中継に熱狂！トランジスタラジオ発売'],
+    1956: ['【小学生時代・1956年頃】『もはや戦後ではない』の経済白書、南極観測船宗谷が出発'],
+    1957: ['【小学生時代・1957年頃】百円硬貨（鳳凰）が発行開始、南極に昭和基地が開設された年'],
+    1958: ['【小学生時代・1958年頃】東京タワー完成！世界初の即席麺「チキンラーメン」が発売'],
+    1959: ['【小学生時代・1959年頃】週刊少年マガジン・サンデー創刊、皇太子ご成婚でテレビ普及が加速'],
+    1960: ['【小学生時代・1960年頃】カラーテレビ本放送開始、ダッコちゃん人形が大ブームに'],
+    1961: ['【小学生時代・1961年頃】坂本九「上を向いて歩こう」大ヒット、ソ連のガガーリン宇宙飛行成功'],
+    1962: ['【小学生時代・1962年頃】東京都の人口が1000万人突破、キューバ危機が世界を揺るがす'],
+    1963: ['【小学生時代・1963年頃】アニメ『鉄腕アトム』放送開始！日米初のテレビ宇宙中継が成功'],
+    1964: ['【小学生時代・1964年頃】東京オリンピック開催＆東海道新幹線開業！日本中が歓喜に沸いた年'],
+    1965: ['【小学生時代・1965年頃】アニメ『オバケのQ太郎』開始、名神高速全線開通、エレキブーム到来'],
+    1966: ['【小学生時代・1966年頃】ザ・ビートルズ初来日！『ウルトラマン』『笑点』放送開始、ポッキー発売'],
+    1967: ['【小学生時代・1967年頃】リカちゃん人形発売、ミニスカート大流行、オールナイトニッポン開始'],
+    1968: ['【小学生時代・1968年頃】『巨人の星』『ゲゲゲの鬼太郎』開始、週刊少年ジャンプ創刊、郵便番号導入'],
+    1969: ['【小学生時代・1969年頃】アポロ11号人類初の月面着陸！『全員集合』『サザエさん』放送開始'],
+    1970: ['【小学生時代・1970年頃】大阪万博（EXPO70）開催！トミカ発売、歩行者天国がスタート'],
+    1971: ['【小学生時代・1971年頃】『仮面ライダー』放送開始で変身ベルト大流行！カップヌードル発売'],
+    1972: ['【小学生時代・1972年頃】上野動物園にパンダ来日！札幌五輪開催、沖縄本土復帰、マジンガーZ開始'],
+    1973: ['【小学生時代・1973年頃】オイルショックで紙不足騒動、ブルース・リー映画でカンフーブーム'],
+    1974: ['【小学生時代・1974年頃】『宇宙戦艦ヤマト』『ハイジ』放送、セブン-イレブン1号店オープン'],
+    1975: ['【小学生時代・1975年頃】『およげ！たいやきくん』大ヒット、山陽新幹線が博多まで全線開通'],
+    1976: ['【小学生時代・1976年頃】『こち亀』連載開始、五つ子ちゃん誕生、ロッキード事件が連日ニュースに'],
+    1977: ['【小学生時代・1977年頃】ピンク・レディー「UFO」振り付け大流行、スーパーカーブームで消しゴム集め'],
+    1978: ['【小学生時代・1978年頃】インベーダーゲームが喫茶店や駄菓子屋で大流行、サザン「勝手にシンドバッド」'],
+    1979: ['【小学生時代・1979年頃】『機動戦士ガンダム』『ドラえもん』放送開始、初代ウォークマン発売'],
+    1980: ['【小学生時代・1980年頃】ルービックキューブ・ゲーム＆ウオッチ・チョロQが大流行、漫才ブーム到来'],
+    1981: ['【小学生時代・1981年頃】『オレたちひょうきん族』開始、なめ猫の免許証グッズが小学生の間で大ブーム'],
+    1982: ['【小学生時代・1982年頃】『笑っていいとも！』放送開始、テレホンカード登場、中森明菜・松田聖子全盛期'],
+    1983: ['【小学生時代・1983年頃】ファミコン発売＆東京ディズニーランド開園！放課後は友達の家でゲーム大会'],
+    1984: ['【小学生時代・1984年頃】『ドラゴンボール』連載開始、エリマキトカゲ大ブーム、新紙幣（福沢諭吉）発行'],
+    1985: ['【小学生時代・1985年頃】ファミコン『スーパーマリオブラザーズ』社会現象！おニャン子クラブが大人気'],
+    1986: ['【小学生時代・1986年頃】『ドラゴンクエスト』第1作発売でRPGブーム到来、写ルンです発売'],
+    1987: ['【小学生時代・1987年頃】ビックリマンチョコのシール集めが過熱、光GENJIがローラースケートで一世風靡'],
+    1988: ['【小学生時代・1988年頃】『ドラクエIII』発売日に長蛇の列、ミニ四駆ブーム、東京ドーム開業'],
+    1989: ['【小学生時代・1989年頃】ゲームボーイ発売（テトリス大流行）、平成スタート、イカ天バンドブーム'],
+    1990: ['【小学生時代・1990年頃】スーパーファミコン発売、『ちびまる子ちゃん』放送開始、「おどるポンポコリン」大ヒット'],
+    1991: ['【小学生時代・1991年頃】『ストリートファイターII』大ブーム、小田和正・チャゲアスがミリオン連発'],
+    1992: ['【小学生時代・1992年頃】『クレヨンしんちゃん』『セーラームーン』開始、学校週5日制がスタート'],
+    1993: ['【小学生時代・1993年頃】Jリーグ開幕で空前のサッカーブーム！ナタデココが大流行'],
+    1994: ['【小学生時代・1994年頃】PlayStation・セガサターン発売、ドラマ『家なき子』のセリフが教室で流行'],
+    1995: ['【小学生時代・1995年頃】Windows95発売、プリクラ1号機登場、『エヴァンゲリオン』放送開始'],
+    1996: ['【小学生時代・1996年頃】初代『ポケモン（赤・緑）』発売！たまごっち入手困難、安室奈美恵・アムラー流行'],
+    1997: ['【小学生時代・1997年頃】ハイパーヨーヨー・デジモンが大ブーム、映画『もののけ姫』大ヒット'],
+    1998: ['【小学生時代・1998年頃】宇多田ヒカルデビュー、GLAY・ラルク全盛期、ポケモン映画第1作公開'],
+    1999: ['【小学生時代・1999年頃】『だんご3兄弟』社会現象、iモード開始、ノストラダムスの大予言が話題に'],
+    2000: ['【小学生時代・2000年頃】PlayStation 2発売、サザン「TSUNAMI」、慎吾ママのおはロックが大流行'],
+    2001: ['【小学生時代・2001年頃】USJ・ディズニーシー開園、ゲームボーイアドバンス発売、『千と千尋の神隠し』公開'],
+    2002: ['【小学生時代・2002年頃】日韓W杯で日本中が熱狂、ベッカムヘア流行、アザラシのタマちゃん出現'],
+    2003: ['【小学生時代・2003年頃】SMAP「世界に一つだけの花」大ヒット、地デジ放送開始、六本木ヒルズ開業'],
+    2004: ['【小学生時代・2004年頃】ニンテンドーDS・PSP発売、大塚愛「さくらんぼ」、アテネ五輪メダルラッシュ'],
+    2005: ['【小学生時代・2005年頃】『修二と彰（青春アミーゴ）』『花より男子』大ヒット、愛知万博開催'],
+    2006: ['【小学生時代・2006年頃】任天堂Wii発売、WBC第1回世界一、ハンカチ王子フィーバー'],
+    2007: ['【小学生時代・2007年頃】初音ミク誕生でボカロ文化幕開け、ビリーズブートキャンプ大流行'],
+    2008: ['【小学生時代・2008年頃】日本初のiPhone発売、GReeeeN「キセキ」、嵐「truth」が席巻'],
+    2009: ['【小学生時代・2009年頃】WBC連覇、お台場に実物大ガンダム登場、嵐10周年ベスト盤大ヒット'],
+    2010: ['【小学生時代・2010年頃】AKB48「ヘビーローテーション」、小惑星探査機はやぶさ帰還、食べるラー油流行'],
+    2011: ['【小学生時代・2011年頃】LINE誕生、なでしこジャパンW杯優勝、「マル・マル・モリ・モリ！」大流行'],
+    2012: ['【小学生時代・2012年頃】東京スカイツリー開業、きゃりーぱみゅぱみゅ、スギちゃん「ワイルドだろぉ」'],
+    2013: ['【小学生時代・2013年頃】『半沢直樹（倍返しだ！）』『あまちゃん』大ブーム、富士山が世界遺産に'],
+    2014: ['【小学生時代・2014年頃】『アナと雪の女王』『妖怪ウォッチ』社会現象！三代目JSB「R.Y.U.S.E.I.」'],
+    2015: ['【小学生時代・2015年頃】ラグビー五郎丸ポーズ流行、西野カナ「トリセツ」、北陸新幹線金沢開業'],
+    2016: ['【小学生時代・2016年頃】『君の名は。』『ポケモンGO』社会現象！星野源「恋ダンス」・ピコ太郎PPAP'],
+    2017: ['【小学生時代・2017年頃】Nintendo Switch発売！「インスタ映え」流行、安室奈美恵引退発表'],
+    2018: ['【小学生時代・2018年頃】米津玄師「Lemon」、DA PUMP「U.S.A.」大ヒット、平昌五輪メダル13個'],
+    2019: ['【小学生時代・2019年頃】令和改元、タピオカ空前のブーム、『鬼滅の刃』アニメ開始、髭男・King Gnu躍進'],
+    2020: ['【小学生時代・2020年頃】『あつまれ どうぶつの森』『劇場版 鬼滅の刃』記録的ヒット、YOASOBI「夜に駆ける」'],
+    2021: ['【小学生時代・2021年頃】東京五輪開催、大谷翔平MVP、優里「ドライフラワー」、Ado「うっせぇわ」'],
+    2022: ['【小学生時代・2022年頃】『ONE PIECE FILM RED』『すずめの戸締まり』大ヒット、サッカーW杯ベスト16'],
+    2023: ['【小学生時代・2023年頃】WBC世界一、YOASOBI「アイドル」・『推しの子』大ブーム、生成AI普及'],
+    2024: ['【小学生時代・2024年頃】新紙幣発行、パリ五輪メダルラッシュ、Creepy Nuts「Bling-Bang-Bang-Born」'],
+    2025: ['【小学生時代・2025年頃】大阪・関西万博開催、ドジャースWS連覇、映画『国宝』大ヒット'],
+    2026: ['【現在・2026年】米津玄師「IRIS OUT」、Mrs. GREEN APPLE「lulu.」、M!LK「好きすぎて滅！」がヒット中']
+  };
+
   function go() {
     var v = document.getElementById('bd').value;
     if (!v) return alert('日付を選んでください');
@@ -77,63 +168,7 @@
     var p = document.getElementById('paper');
     p.className = 'paper';
 
-    var era = '令和特別号外', ey = '令和' + (y - 2018) + '年';
-    var ev = [
-      '【時事】日経平均の最高値更新や生成AIの日常定着、自転車の青切符導入が話題に',
-      '【ヒット曲】米津玄師「IRIS OUT」、Mrs. GREEN APPLE「lulu.」、M!LK「好きすぎて滅！」が席巻',
-      '【流行】りくりゅう、ちいかわ、AI暴走、ドパガキなどがトレンド入り'
-    ];
-    var cu = [
-      '【給食】ストローレスパック牛乳や世界の郷土料理が登場する現代の学校給食',
-      '【学校】1人1台タブレット端末での授業やプログラミング学習が当たり前の日常',
-      '【遊び】Nintendo Switch 2やスマホゲーム、縦型ショート動画が世代の共通言語'
-    ];
+    var era = '', ey = '', bg = '号 外', ptitle = 'あなたの出来事新聞';
+    var ctitle = '', cuList = [];
 
-    if (y <= 1988) {
-      p.className = 'paper showa'; era = '昭和レトロ号'; ey = '昭和' + (y - 1925) + '年';
-      ev = [
-        '【世相】バブル景気や高度経済成長、お茶の間でテレビを囲んで日本中が熱狂した時代',
-        '【ヒット曲】松田聖子、中森明菜、チェッカーズ、BOOWY、ピンク・レディー、サザンが一世を風靡',
-        '【テレビ】8時だョ！全員集合、ザ・ベストテン、オレたちひょうきん族が国民的人気番組に'
-      ];
-      cu = [
-        '【給食】先割れスプーンで食べたソフト麺、揚げパン、紙フタの瓶牛乳が定番の時代',
-        '【放課後】駄菓子屋での10円ゲーム、牛乳瓶のフタ集め、ファミコン（ドラクエ・マリオ）に夢中',
-        '【暮らし】チャンネルを回すテレビ、黒電話、ラジカセから流れたカセットテープの音楽'
-      ];
-    } else if (y <= 2018) {
-      p.className = 'paper heisei'; era = '平成ノスタルジー号'; ey = '平成' + (y - 1988) + '年';
-      ev = [
-        '【世相】ポケベル・ガラケーからスマホへ進化し、Jリーグ開幕やSNS文化が花開いた時代',
-        '【ヒット曲】安室奈美恵、宇多田ヒカル、ミスチル、嵐、浜崎あゆみ、AKB48、米津玄師が大ヒット',
-        '【ドラマ】東京ラブストーリー、ロングバケーション、花より男子、ごくせんが社会現象に'
-      ];
-      cu = [
-        '【給食】ミルメーク、冷凍みかん、きなこ揚げパン、ABCスープに歓声が上がった時代',
-        '【放課後】ゲームボーイの通信ケーブル、たまごっち、プロフィール帳やプリクラ交換',
-        '【青春】着うたダウンロード、ガラケーの赤外線通信、放課後のコンビニやカラオケ'
-      ];
-    }
-
-    document.getElementById('era').textContent = '★ ' + era + ' ★';
-    document.getElementById('bg').textContent = era;
-    document.getElementById('hl').textContent = y + '年' + m + '月' + d + '日、新しい歴史が刻まれた日！';
-    document.getElementById('ey').textContent = ey;
-    document.getElementById('wd').textContent = wd;
-
-    var diff = Math.floor((t.getTime() - b.getTime()) / 86400000);
-    document.getElementById('dc').textContent = diff.toLocaleString();
-
-    document.getElementById('ev').innerHTML = '<li>' + ev.join('</li><li>') + '</li>';
-    document.getElementById('cu').innerHTML = '<li>' + cu.join('</li><li>') + '</li>';
-
-    var txt = '【' + era + '】' + y + '年（' + ey + '）' + m + '月' + d + '日生まれの新聞が発行されました！生後' + diff.toLocaleString() + '日目！ ' + location.href + ' #あなたの出来事新聞';
-    document.getElementById('xb').href = 'https://x.com' + encodeURIComponent(txt);
-
-    document.getElementById('msg').style.display = 'none';
-    document.getElementById('news').style.display = 'block';
-    document.getElementById('sh').style.display = 'block';
-  }
-</script>
-</body>
-</html>
+    if (y <= 1867) {
