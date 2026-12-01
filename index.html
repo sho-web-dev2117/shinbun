@@ -15,9 +15,11 @@ body{font-family:serif;background:#d8d3c8;color:#1a1a1a;padding:18px 12px;displa
 select{flex:1;padding:12px 4px;font-size:15px;border:2px solid #bbb;border-radius:8px;background:#f9f9f9;font-weight:bold;color:#222}
 select.ysel{flex:1.9}
 .btn{width:100%;padding:15px;font-size:16px;font-weight:bold;color:#fff;background:#b71c1c;border:none;border-radius:8px;cursor:pointer;box-shadow:0 3px 0 #7f0000}
-.guide{background:#f7f3e8;border:2px solid #3e2723;padding:14px;border-radius:8px;color:#26160c}
+.guide{background:#f7f3e8;border:2px solid #3e2723;padding:14px;border-radius:8px;color:#26160c;margin-bottom:14px}
 .guide-t{font-size:13px;font-weight:bold;border-bottom:1px solid #3e2723;padding-bottom:6px;margin-bottom:8px;text-align:center}
 .guide ul{list-style:none;font-size:12px;line-height:1.7}
+.col-box{background:#efe4ce;border:1px dashed #3e2723;padding:12px;border-radius:8px;color:#26160c;font-size:12px;line-height:1.6}
+.col-t{font-weight:bold;margin-bottom:4px;font-size:12.5px}
 .paper{display:none;width:100%;max-width:420px;background:#f7f3e8;border:3px solid #1a1a1a;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .inner{border:1px solid #1a1a1a;padding:14px 12px}
 .showa{background:#efe4ce;border-color:#3e2723;color:#26160c}
@@ -71,6 +73,10 @@ select.ysel{flex:1.9}
       <li>・発行後はスクショしてそのままXに投稿できます</li>
     </ul>
   </div>
+  <div class="col-box">
+    <div class="col-t">【編集局コラム】おすすめの楽しみ方</div>
+    <p>ご自身の誕生日はもちろん、推しの誕生日や「両親が生まれた年」「平成元年のあの日」などを入力すると、時代ごとの紙面カラーと懐かし文化の違いを比べて楽しめます。</p>
+  </div>
 </div>
 <div class="paper" id="card">
   <div class="inner">
@@ -109,7 +115,7 @@ function getData(y){
   if(y<=1999)return{a:"【出来事】Windows95発売でインターネット時代が本格幕開け",b:"【ヒット曲】小室哲哉プロデュース曲やGLAY・ラルクが席巻",c:"【文化】「エヴァンゲリオン」や「ポケットモンスター」誕生",d:"【給食】きなこ揚げパンやフルーツポンチでおかわり争奪戦",e:"【学校】たまごっちやハイパーヨーヨーの持ち込み禁止令発令",f:"【流行】ルーズソックスと写ルンです、ポケベル打ちが青春"};
   if(y<=2005)return{a:"【出来事】2000円札発行や日韓W杯開催で日本列島が沸き立つ",b:"【ヒット曲】宇多田ヒカル、浜崎あゆみ、嵐など平成の名曲揃い",c:"【文化】PS2やカメラ付き携帯、着メロダウンロードが大普及",d:"【給食】ビビンバ丼やABCスープが定番の楽しみメニュー",e:"【学校】プロフィール帳の交換やバトルえんぴつが大流行",f:"【流行】「千と千尋の神隠し」大ヒットやプリクラ機の進化"};
   if(y<=2012)return{a:"【出来事】地デジ移行やiPhone日本上陸でスマホ元年へ突入",b:"【ヒット曲】GReeeeN「キセキ」やAKB48、Perfumeがブレイク",c:"【文化】ニンテンドーDSやWiiで家族みんなでゲームする時代",d:"【給食】パック牛乳のストロー差しや地産地消メニューが定着",e:"【学校】ムシキングやラブandベリーのカード集めに夢中",f:"【流行】赤外線通信での連絡先交換とデコメ文化が全盛期"};
-  if(y<=2019)return{a:"【出来事】東京スカイツリー開業やキャッシュレス決済が普及",b:"【ヒット曲】星野源「恋」や米津玄師「Lemon」が国民的ヒット",c:"【文化】LINEやYouTube、Instagramが生活インフラに定着",d:"【給食】ナン＆キーマカレーなど国際色豊かな献立が登場",e:"【学校】妖怪ウォッチのメダルやシャーペン芯ケース集めが流行",f:"【流行】「君の名は。」大ヒットやタピオカブームの幕開け"};
+  if(y<=2019)return{a:"【出来事】東京スカイツリー開業やキャッシュレス決済が普及",b:"【ヒット曲】星野源「恋」や米津玄師「Lemon」が国民的ヒット",c:"【文化】LINEやYouTube、Instagramが生活のインフラに定着",d:"【給食】ナン＆キーマカレーなど国際色豊かな献立が登場",e:"【学校】妖怪ウォッチのメダルやシャーペン芯ケース集めが流行",f:"【流行】「君の名は。」大ヒットやタピオカブームの幕開け"};
   if(y<=2023)return{a:"【出来事】リモート生活の定着や生成AIブームが世界を席巻",b:"【ヒット曲】YOASOBI、Ado、Creepy Nutsなどネット発が大ヒット",c:"【文化】「鬼滅の刃」社会現象やTikTok・切り抜き動画が全盛",d:"【給食】黙食の時期を乗り越え工夫を凝らした行事食が登場",e:"【学校】1人1台タブレット端末配布でデジタル授業が当たり前に",f:"【流行】あつ森ブームや推し活・サウナ文化が全世代へ拡大"};
   return{a:"【出来事】大阪・関西万博の開催やAIエージェントの日常利用が加速",b:"【ヒット曲】Mrs. GREEN APPLEやショート動画発のミーム曲が席巻",c:"【文化】短尺動画の刺激を求める「ドパガキ」現象がネットの話題に",d:"【給食】物価高の中でも工夫された地産地消・世界料理メニューが登場",e:"【学校】デジタル教科書やAIドリルを使った個別学習が普及",f:"【流行】ラブブなどのキャラグッズや平成女児リバイバルが再ブーム"};
 }
@@ -130,12 +136,3 @@ function go(){
   document.getElementById("r1").textContent=dt.a;document.getElementById("r2").textContent=dt.b;document.getElementById("r3").textContent=dt.c;
   document.getElementById("r4").textContent=dt.d;document.getElementById("r5").textContent=dt.e;document.getElementById("r6").textContent=dt.f;
   var txt="【懐古新聞 号外】"+y+"年（"+jp+"）"+m+"月"+d+"日生まれ！あの日から今日で"+diff.toLocaleString()+"日目です #懐古新聞";
-  document.getElementById("xlnk").href="https://twitter.com"+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://github.io");
-  document.getElementById("inBox").style.display="none";c.style.display="block";document.getElementById("actBox").style.display="block";
-}
-function bk(){
-  document.getElementById("card").style.display="none";document.getElementById("actBox").style.display="none";document.getElementById("inBox").style.display="block";
-}
-</script>
-</body>
-</html>
