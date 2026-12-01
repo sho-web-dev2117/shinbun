@@ -127,7 +127,8 @@ function go(){
   document.getElementById("r1").textContent=dt.a;document.getElementById("r2").textContent=dt.b;document.getElementById("r3").textContent=dt.c;
   document.getElementById("r4").textContent=dt.d;document.getElementById("r5").textContent=dt.e;document.getElementById("r6").textContent=dt.f;
   var txt="【懐古新聞 号外】"+y+"年（"+jp+"）"+m+"月"+d+"日生まれ！あの日から今日で"+diff.toLocaleString()+"日目です #懐古新聞";
-  document.getElementById("xlnk").href="https://twitter.com"+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://github.io");
+  var xl=document.getElementById("xlnk");xl.removeAttribute("target");xl.href="https://x.com"+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://github.io");
+
   document.getElementById("inBox").style.display="none";c.style.display="block";document.getElementById("actBox").style.display="block";
 }
 function bk(){
