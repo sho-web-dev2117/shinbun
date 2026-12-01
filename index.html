@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>懐古新聞 - あなたの生まれた日の号外メーカー</title>
+<title>懐古新聞メーカー</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
     background: #d8d3c8;
     color: #1a1a1a;
     padding: 18px 12px;
@@ -18,27 +18,32 @@
   }
   .input-box {
     background: #fff;
-    padding: 24px 20px;
+    padding: 24px 18px;
     border-radius: 14px;
     box-shadow: 0 6px 20px rgba(0,0,0,0.12);
     width: 100%;
     max-width: 420px;
     text-align: center;
-    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: sans-serif;
   }
   .input-box h1 { font-size: 22px; margin-bottom: 6px; color: #222; }
   .input-box p { font-size: 13px; color: #666; margin-bottom: 18px; }
-  input[type="date"] {
-    -webkit-appearance: none;
-    width: 100%;
-    padding: 14px;
-    font-size: 17px;
+  .select-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  select {
+    flex: 1;
+    padding: 12px 4px;
+    font-size: 15px;
     border: 2px solid #bbb;
     border-radius: 8px;
-    margin-bottom: 16px;
     background: #f9f9f9;
-    text-align: center;
+    color: #222;
+    font-weight: bold;
   }
+  select.year-sel { flex: 1.8; }
   .btn {
     width: 100%;
     padding: 15px;
@@ -64,8 +69,6 @@
   .paper-inner {
     border: 1px solid #1a1a1a;
     padding: 14px 12px;
-    background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0);
-    background-size: 8px 8px;
   }
 
   .era-showa { background: #efe4ce; border-color: #3e2723; color: #26160c; }
@@ -93,7 +96,6 @@
     border-bottom: 1px solid currentColor;
     padding-bottom: 4px;
     margin-bottom: 8px;
-    letter-spacing: 0.5px;
   }
   .masthead {
     display: flex;
@@ -133,7 +135,7 @@
     line-height: 1.1;
   }
   .gogai-main { font-size: 18px; letter-spacing: 1px; }
-  .gogai-sub { font-size: 8px; opacity: 0.9; }
+  .gogai-sub { font-size: 8px; }
 
   .date-line {
     text-align: center;
@@ -158,15 +160,12 @@
     margin: 0 3px;
     font-family: Georgia, serif;
   }
-
   .ribbon {
     font-size: 12.5px;
     font-weight: bold;
     padding: 4px 8px;
     margin: 8px 0 6px;
     letter-spacing: 1px;
-    display: flex;
-    align-items: center;
   }
   .article-list {
     list-style: none;
@@ -178,7 +177,6 @@
     border-bottom: 1px dashed rgba(0,0,0,0.3);
   }
   .article-list li:last-child { border-bottom: none; }
-
   .paper-footer {
     margin-top: 8px;
     padding-top: 5px;
@@ -186,16 +184,14 @@
     display: flex;
     justify-content: space-between;
     font-size: 9.5px;
-    opacity: 0.85;
   }
-
   .actions {
     display: none;
     width: 100%;
     max-width: 420px;
     margin-top: 18px;
     text-align: center;
-    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: sans-serif;
   }
   .tip {
     font-size: 12px;
@@ -229,10 +225,14 @@
 <body>
 
 <div class="input-box" id="inputArea">
-  <h1>📰 懐古新聞メーカー</h1>
-  <p>生年月日を入力すると、当時の号外新聞を発行します</p>
-  <input type="date" id="birthDate" value="1995-07-15" min="1950-01-01" max="2026-12-31">
-  <button class="btn" onclick="makePaper()">号外を発行する</button>
+  <h1>懐古新聞メーカー</h1>
+  <p>生年月日を選択すると、当時の号外新聞を発行します</p>
+  <div class="select-row">
+    <select id="selYear" class="year-sel"><option value="">年を選択</option></select>
+    <select id="selMonth"><option value="">月</option></select>
+    <select id="selDay"><option value="">日</option></select>
+  </div>
+  <button type="button" class="btn" id="issueBtn">号外を発行する</button>
 </div>
 
 <div class="paper" id="paperCard">
@@ -253,20 +253,20 @@
       </div>
     </div>
 
-    <div class="date-line" id="dateText">1995年（平成7年）7月15日 誕生記念号</div>
+    <div class="date-line" id="dateText"></div>
 
     <div class="counter-box">
       あの日から今日まで 経過日数 <span class="days-num" id="daysCount">0</span> 日目
     </div>
 
-    <div class="ribbon">▼ 時代の記憶・あの頃のリアル出来事</div>
+    <div class="ribbon">■ 時代の記憶・あの頃のリアル出来事</div>
     <ul class="article-list">
       <li id="row1"></li>
       <li id="row2"></li>
       <li id="row3"></li>
     </ul>
 
-    <div class="ribbon">▼ 懐かしの暮らし・学校＆流行メモ</div>
+    <div class="ribbon">■ 懐かしの暮らし・学校＆流行メモ</div>
     <ul class="article-list">
       <li id="row4"></li>
       <li id="row5"></li>
@@ -281,84 +281,87 @@
 </div>
 
 <div class="actions" id="actionArea">
-  <p class="tip">👆 上の新聞カードをスクショしてXに貼ろう！</p>
-  <a class="x-btn" id="xShare" href="#" target="_blank">𝕏 結果をポストする</a>
-  <button class="reset-btn" onclick="resetForm()">別の日付で作り直す</button>
+  <p class="tip">上の新聞カードをスクショしてXに貼ろう！</p>
+  <a class="x-btn" id="xShare" href="#" target="_blank">結果をXでポストする</a>
+  <button type="button" class="reset-btn" id="resetBtn">別の日付で作り直す</button>
 </div>
 
 <script>
-function getEraInfo(y, m, d) {
-  var num = y * 10000 + m * 100 + d;
-  if (num < 19890108) {
-    return { cls: "era-showa", tag: "昭和レトロ保存版", jp: "昭和" + (y - 1925) + "年" };
-  } else if (num < 20190501) {
-    var h = y - 1988;
-    return { cls: "era-heisei", tag: "平成アーカイブ保存版", jp: "平成" + (h === 1 ? "元" : h) + "年" };
-  } else {
-    var r = y - 2018;
-    return { cls: "era-reiwa", tag: "令和最新記念版", jp: "令和" + (r === 1 ? "元" : r) + "年" };
-  }
-}
+(function() {
+  var ySel = document.getElementById("selYear");
+  var mSel = document.getElementById("selMonth");
+  var dSel = document.getElementById("selDay");
 
-function getHistory(y) {
-  if (y <= 1969) return {
-    r1: "【出来事】高度経済成長が加速し新幹線や高速道路が開通",
-    r2: "【ヒット曲】「上を向いて歩こう」やグループサウンズが大人気",
-    r3: "【文化】白黒テレビからカラーテレビへと茶の間が進化",
-    r4: "【給食】脱脂粉乳から瓶牛乳へ移行、揚げパンがご馳走",
-    r5: "【学校】鉄棒や馬跳びなど校庭での外遊びが放課後の定番",
-    r6: "【流行】フラフープやダッコちゃん人形が社会現象に"
-  };
-  if (y <= 1979) return {
-    r1: "【出来事】大阪万博開催や沖縄返還など歴史的節目が続出",
-    r2: "【ヒット曲】ピンク・レディーや山口百恵の歌謡曲が全盛期",
-    r3: "【文化】少年ジャンプや仮面ライダーなどヒーロー番組が熱狂",
-    r4: "【給食】先割れスプーンで食べるソフト麺ミートソースが人気",
-    r5: "【学校】スーパーカー消しゴムをBOXYボールペンで弾く遊び",
-    r6: "【流行】インベーダーゲーム登場で喫茶店に長蛇の列"
-  };
-  if (y <= 1985) return {
-    r1: "【出来事】東京ディズニーランド開園やファミコン発売の衝撃",
-    r2: "【ヒット曲】松田聖子や中森明菜などアイドル黄金時代が到来",
-    r3: "【文化】「オレたちひょうきん族」やベストテンに日本中が釘付け",
-    r4: "【給食】ミルメークを瓶牛乳に溶かして飲むのが密かな楽しみ",
-    r5: "【学校】キン肉マン消しゴム（キン消し）集めとプロレスごっこ",
-    r6: "【流行】ルービックキューブやウォークマンが大ブームに"
-  };
-  if (y <= 1988) return {
-    r1: "【出来事】バブル景気が始まり青函トンネルや瀬戸大橋が開通",
-    r2: "【ヒット曲】おニャン子クラブや光GENJIのローラースケート旋風",
-    r3: "【文化】「ドラゴンボール」「ドラクエIII」発売日に学校を休む子続出",
-    r4: "【給食】冷凍みかんや鯨の竜田揚げが献立の主役級メニュー",
-    r5: "【学校】ビックリマンチョコのシール交換が校内で大流行",
-    r6: "【流行】朝シャンや写ルンですの登場で日常の記録が身近に"
-  };
-  if (y <= 1993) return {
-    r1: "【出来事】平成へ改元しJリーグが開幕、日本中がサッカーに熱狂",
-    r2: "【ヒット曲】ZARD、B'z、チャゲアスなどミリオンセラーが連発",
-    r3: "【文化】スーパーファミコン発売やセーラームーン放送開始",
-    r4: "【給食】わかめご飯とカレーシチューの組み合わせが鉄板人気",
-    r5: "【学校】カードダスやミニ四駆の改造話で休み時間が持ちきり",
-    r6: "【流行】ジュリアナ東京やプリクラ前身のシール機が話題に"
-  };
-  if (y <= 1998) return {
-    r1: "【出来事】Windows95発売でインターネット時代が本格幕開け",
-    r2: "【ヒット曲】小室哲哉プロデュース曲やGLAY・ラルクがチャート席巻",
-    r3: "【文化】「新世紀エヴァンゲリオン」や「ポケットモンスター」誕生",
-    r4: "【給食】フルーツポンチや揚げパンの日はおかわり争奪戦",
-    r5: "【学校】たまごっちやハイパーヨーヨーの持ち込み禁止令が発令",
-    r6: "【流行】ルーズソックスと写ルンです、ポケベル打ちが青春の象徴"
-  };
-  if (y <= 2004) return {
-    r1: "【出来事】2000円札発行や日韓W杯開催で日本列島が沸き立つ",
-    r2: "【ヒット曲】宇多田ヒカル、浜崎あゆみ、嵐デビューなど名曲揃い",
-    r3: "【文化】PlayStation2やカメラ付き携帯電話、着メロが大普及",
-    r4: "【給食】きなこ揚げパンやABCスープが定番の楽しみメニュー",
-    r5: "【学校】プロフィール帳の交換やバトルえんぴつが大流行",
-    r6: "【流行】「千と千尋の神隠し」大ヒットやプリクラ機の進化"
-  };
-  if (y <= 2010) return {
-    r1: "【出来事】地上デジタル放送開始やiPhone日本上陸でスマホ元年へ",
-    r2: "【ヒット曲】GReeeeN「キセキ」やAKB48、Perfumeがブレイク",
-    r3: "【文化】ニンテンドーDSやWiiで家族みんなでゲームをする時代",
-    r4: "【給食】パック牛乳のストロー差しやビビンバ丼が人気メニュー",
+  for (var y = 2026; y >= 1950; y--) {
+    var opt = document.createElement("option");
+    opt.value = y;
+    var wareki = "";
+    if (y >= 2019) wareki = " (令和" + (y === 2019 ? "元" : y - 2018) + "年)";
+    else if (y >= 1989) wareki = " (平成" + (y === 1989 ? "元" : y - 1988) + "年)";
+    else wareki = " (昭和" + (y - 1925) + "年)";
+    opt.textContent = y + "年" + wareki;
+    ySel.appendChild(opt);
+  }
+  for (var m = 1; m <= 12; m++) {
+    var optM = document.createElement("option");
+    optM.value = m;
+    optM.textContent = m + "月";
+    mSel.appendChild(optM);
+  }
+  for (var d = 1; d <= 31; d++) {
+    var optD = document.createElement("option");
+    optD.value = d;
+    optD.textContent = d + "日";
+    dSel.appendChild(optD);
+  }
+
+  function getEraInfo(y, m, d) {
+    var num = y * 10000 + m * 100 + d;
+    if (num < 19890108) {
+      return { cls: "era-showa", tag: "昭和レトロ保存版", jp: "昭和" + (y - 1925) + "年" };
+    } else if (num < 20190501) {
+      var h = y - 1988;
+      return { cls: "era-heisei", tag: "平成アーカイブ保存版", jp: "平成" + (h === 1 ? "元" : h) + "年" };
+    } else {
+      var r = y - 2018;
+      return { cls: "era-reiwa", tag: "令和最新記念版", jp: "令和" + (r === 1 ? "元" : r) + "年" };
+    }
+  }
+
+  function getHistory(y) {
+    if (y <= 1969) return {
+      r1: "【出来事】高度経済成長が加速し新幹線や高速道路が開通",
+      r2: "【ヒット曲】「上を向いて歩こう」やグループサウンズが大人気",
+      r3: "【文化】白黒テレビからカラーテレビへと茶の間が進化",
+      r4: "【給食】脱脂粉乳から瓶牛乳へ移行、揚げパンがご馳走",
+      r5: "【学校】鉄棒や馬跳びなど校庭での外遊びが放課後の定番",
+      r6: "【流行】フラフープやダッコちゃん人形が社会現象に"
+    };
+    if (y <= 1979) return {
+      r1: "【出来事】大阪万博開催や沖縄返還など歴史的節目が続出",
+      r2: "【ヒット曲】ピンク・レディーや山口百恵の歌謡曲が全盛期",
+      r3: "【文化】少年ジャンプや仮面ライダーなどヒーロー番組が熱狂",
+      r4: "【給食】先割れスプーンで食べるソフト麺ミートソースが人気",
+      r5: "【学校】スーパーカー消しゴムをBOXYボールペンで弾く遊び",
+      r6: "【流行】インベーダーゲーム登場で喫茶店に長蛇の列"
+    };
+    if (y <= 1985) return {
+      r1: "【出来事】東京ディズニーランド開園やファミコン発売の衝撃",
+      r2: "【ヒット曲】松田聖子や中森明菜などアイドル黄金時代が到来",
+      r3: "【文化】「オレたちひょうきん族」やベストテンに日本中が釘付け",
+      r4: "【給食】ミルメークを瓶牛乳に溶かして飲むのが密かな楽しみ",
+      r5: "【学校】キン肉マン消しゴム（キン消し）集めとプロレスごっこ",
+      r6: "【流行】ルービックキューブやウォークマンが大ブームに"
+    };
+    if (y <= 1988) return {
+      r1: "【出来事】バブル景気が始まり青函トンネルや瀬戸大橋が開通",
+      r2: "【ヒット曲】おニャン子クラブや光GENJIのローラースケート旋風",
+      r3: "【文化】「ドラゴンボール」「ドラクエIII」発売日に学校を休む子続出",
+      r4: "【給食】冷凍みかんや鯨の竜田揚げが献立の主役級メニュー",
+      r5: "【学校】ビックリマンチョコのシール交換が校内で大流行",
+      r6: "【流行】朝シャンや写ルンですの登場で日常の記録が身近に"
+    };
+    if (y <= 1993) return {
+      r1: "【出来事】平成へ改元しJリーグが開幕、日本中がサッカーに熱狂",
+      r2: "【ヒット曲】ZARD、B'z、チャゲアスなどミリオンセラーが連発",
+      r3: "【文化】スーパーファミコン発売やセーラームーン放送開始",
