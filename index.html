@@ -16,7 +16,6 @@
     align-items: center;
     min-height: 100vh;
   }
-  /* 入力画面 */
   .input-box {
     background: #fff;
     padding: 24px 20px;
@@ -30,6 +29,7 @@
   .input-box h1 { font-size: 22px; margin-bottom: 6px; color: #222; }
   .input-box p { font-size: 13px; color: #666; margin-bottom: 18px; }
   input[type="date"] {
+    -webkit-appearance: none;
     width: 100%;
     padding: 14px;
     font-size: 17px;
@@ -52,7 +52,6 @@
     box-shadow: 0 3px 0 #7f0000;
   }
 
-  /* 新聞カード本体（スクショ用） */
   .paper {
     display: none;
     width: 100%;
@@ -69,7 +68,6 @@
     background-size: 8px 8px;
   }
 
-  /* 時代別カラーテーマ */
   .era-showa { background: #efe4ce; border-color: #3e2723; color: #26160c; }
   .era-showa .paper-inner { border-color: #3e2723; }
   .era-showa .ribbon { background: #6d2113; color: #fff8e7; }
@@ -88,7 +86,6 @@
   .era-reiwa .gogai-circle { background: #d32f2f; border-color: #fcfcfc; box-shadow: 0 0 0 2px #d32f2f; }
   .era-reiwa .days-num { color: #d32f2f; }
 
-  /* 題字エリア */
   .top-meta {
     display: flex;
     justify-content: space-between;
@@ -138,7 +135,6 @@
   .gogai-main { font-size: 18px; letter-spacing: 1px; }
   .gogai-sub { font-size: 8px; opacity: 0.9; }
 
-  /* 発行日＆経過日数 */
   .date-line {
     text-align: center;
     font-size: 14px;
@@ -163,7 +159,6 @@
     font-family: Georgia, serif;
   }
 
-  /* リボン見出しと6行記事 */
   .ribbon {
     font-size: 12.5px;
     font-weight: bold;
@@ -194,7 +189,6 @@
     opacity: 0.85;
   }
 
-  /* 下部操作ボタン（スクショ時は画面下に離れる） */
   .actions {
     display: none;
     width: 100%;
@@ -366,3 +360,5 @@ function getHistory(y) {
   if (y <= 2010) return {
     r1: "【出来事】地上デジタル放送開始やiPhone日本上陸でスマホ元年へ",
     r2: "【ヒット曲】GReeeeN「キセキ」やAKB48、Perfumeがブレイク",
+    r3: "【文化】ニンテンドーDSやWiiで家族みんなでゲームをする時代",
+    r4: "【給食】パック牛乳のストロー差しやビビンバ丼が人気メニュー",
