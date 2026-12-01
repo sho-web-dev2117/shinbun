@@ -95,15 +95,18 @@ select.ysel{flex:1.9}
 </div>
 <script>
 var ys=document.getElementById("yy"),ms=document.getElementById("mm"),ds=document.getElementById("dd");
-for(var i=2026;i>=1950;i--){
-  var o=document.createElement("option");o.value=i;
-  var w=i>=2019?"(令和"+(i===2019?"元":i-2018)+"年)":i>=1989?"(平成"+(i===1989?"元":i-1988)+"年)":"(昭和"+(i-1925)+"年)";
-  o.textContent=i+"年 "+w;ys.appendChild(o);
+var y=2026;
+while(y!==1949){
+  var o=document.createElement("option");o.value=y;
+  var w=y>=2019?"(令和"+(y===2019?"元":y-2018)+"年)":y>=1989?"(平成"+(y===1989?"元":y-1988)+"年)":"(昭和"+(y-1925)+"年)";
+  o.textContent=y+"年 "+w;ys.appendChild(o);y=y-1;
 }
-for(var j=1;j<=12;j++){var om=document.createElement("option");om.value=j;om.textContent=j+"月";ms.appendChild(om);}
-for(var k=1;k<=31;k++){var od=document.createElement("option");od.value=k;od.textContent=k+"日";ds.appendChild(od);}
+var m=1;
+while(m!==13){var om=document.createElement("option");om.value=m;om.textContent=m+"月";ms.appendChild(om);m=m+1;}
+var d=1;
+while(d!==32){var od=document.createElement("option");od.value=d;od.textContent=d+"日";ds.appendChild(od);d=d+1;}
 function getData(y){
-  if(y<=1969)return{a:"【出来事】高度経済成長が加速し新幹線や東名高速が開通",b:"【ヒット曲】「上を向いて歩こう」やグループサウンズが熱狂",c:"【文化】白黒テレビからカラーテレビへと茶の間の風景が一変",d:"【給食】脱脂粉乳から瓶牛乳へ移行、揚げパンが最高のご馳走",e:"【学校】鉄棒や馬跳びなど校庭での外遊びが放課後の定番",f:"【流行】フラフープやダッコちゃん人形が社会現象に"};
+  if(y<=1969)return{a:"【出来事】高度経済成長が加速し新幹線や高速道路が開通",b:"【ヒット曲】「上を向いて歩こう」やグループサウンズが大人気",c:"【文化】白黒テレビからカラーテレビへと茶の間の風景が一変",d:"【給食】脱脂粉乳から瓶牛乳へ移行、揚げパンが最高のご馳走",e:"【学校】鉄棒や馬跳びなど校庭での外遊びが放課後の定番",f:"【流行】フラフープやダッコちゃん人形が社会現象に"};
   if(y<=1979)return{a:"【出来事】大阪万博開催や沖縄返還など歴史的な節目が次々到来",b:"【ヒット曲】ピンク・レディーや山口百恵の歌謡曲が全盛期",c:"【文化】少年ジャンプや仮面ライダーなど変身ヒーロー番組が全盛",d:"【給食】先割れスプーンで食べるソフト麺ミートソースが大人気",e:"【学校】スーパーカー消しゴムをBOXYボールペンで弾く遊び",f:"【流行】インベーダーゲーム登場で喫茶店やゲームコーナーに行列"};
   if(y<=1982)return{a:"【出来事】ポートピア博覧会開催や東北・上越新幹線が開業",b:"【ヒット曲】松田聖子「青い珊瑚礁」や「ルビーの指環」大ヒット",c:"【文化】「Dr.スランプ アラレちゃん」や「ガンダム」が熱狂的人気",d:"【給食】瓶牛乳にミルメークを溶かして飲むのが密かな楽しみ",e:"【学校】ルービックキューブ6面完成やなめ猫グッズ集めが流行",f:"【流行】ウォークマン普及で音楽を外に持ち歩くスタイルが定着"};
   if(y<=1985)return{a:"【出来事】東京ディズニーランド開園とファミコン発売のダブル衝撃",b:"【ヒット曲】中森明菜、チェッカーズ、安全地帯など名曲が連発",c:"【文化】「オレたちひょうきん族」やベストテンに日本中が釘付け",d:"【給食】鯨の竜田揚げや冷凍みかんが献立の主役級メニュー",e:"【学校】キン肉マン消しゴム（キン消し）集めとプロレス技ごっこ",f:"【流行】エリマキトカゲブームや少年ジャンプ黄金期の幕開け"};
@@ -130,4 +133,3 @@ function go(){
   document.getElementById("etag").textContent=tag;
   document.getElementById("dtxt").textContent=y+"年（"+jp+"）"+m+"月"+d+"日 誕生記念号";
   document.getElementById("cnt").textContent=diff.toLocaleString();
-  document.getElementById("r1").textContent=dt.a;document.getElementById("r2").textContent=dt.b;document.getElementById("r3").textContent=dt.c;
